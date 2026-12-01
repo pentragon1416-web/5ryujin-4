@@ -1,0 +1,2700 @@
+{
+    "formatVersion": 1,
+    "suiteId": "normal-opening-suite-v1-20261125",
+    "rulesVersion": "goryujin-rules-v1",
+    "randomVersion": "xorshift64star-v1",
+    "generatorVersion": "model-independent-stratified-v1",
+    "masterSeed": 2026112501,
+    "candidateCountPerPly": 40,
+    "selectionPolicy": "No model or MCTS; official legal moves only; no pass/td; reject finished/immediate-touchdown/extreme candidates; deduplicate exact and horizontal-mirror states; select four per ply by balance then move-sequence diversity.",
+    "openings": [
+        {
+            "openingId": "opening-01-ply-8",
+            "generationSeed": 2026239286,
+            "matchSeed": 2030000001,
+            "plyCount": 8,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "367A23864575022368750AA7ACD242C9EEA418663F57A271A7D8CEC61E80236F",
+            "canonicalMirrorSha256": "367A23864575022368750AA7ACD242C9EEA418663F57A271A7D8CEC61E80236F",
+            "metrics": {
+                "occupiedCells": 40,
+                "player1ForwardDepth": 6,
+                "player2ForwardDepth": 6,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 326,
+                "player2LegalPlacements": 347,
+                "legalMoveRatio": 1.0644171779141106,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 49.2,
+                "player2MeanX": 18.95,
+                "balanceScore": 1.2485479716030324
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 53,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 16,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 0,
+                    "x": 50,
+                    "y": 2
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 0,
+                    "x": 17,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 49,
+                    "y": 5
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 20,
+                    "y": 25
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 45,
+                    "y": 5
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 3,
+                    "x": 23,
+                    "y": 23
+                }
+            ]
+        },
+        {
+            "openingId": "opening-02-ply-8",
+            "generationSeed": 2026247205,
+            "matchSeed": 2030000002,
+            "plyCount": 8,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "982E23440CD8923C1EC4A1415BE5B4853707087FF9C21978EED88ADD218E7BBB",
+            "canonicalMirrorSha256": "711153F39ECB8CEFD05B886451324D5836EB629DCFFFC4B56E8E4C68D582FD7B",
+            "metrics": {
+                "occupiedCells": 40,
+                "player1ForwardDepth": 8,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 381,
+                "player2LegalPlacements": 319,
+                "legalMoveRatio": 1.1943573667711598,
+                "player1Magnets": 3,
+                "player2Magnets": 2,
+                "magnetDifference": 1,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 11.5,
+                "player2MeanX": 42.0,
+                "balanceScore": 108.55216544683712
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 14,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 38,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 13,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 0,
+                    "x": 41,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 11,
+                    "y": 7
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 2,
+                    "x": 44,
+                    "y": 26
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 4,
+                    "x": 8,
+                    "y": 7
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 45,
+                    "y": 22
+                }
+            ]
+        },
+        {
+            "openingId": "opening-03-ply-8",
+            "generationSeed": 2026334314,
+            "matchSeed": 2030000003,
+            "plyCount": 8,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "C0E1BCC92FC2ED9AA81A02E48C5C133ACA1E0DE4C8D77869A11A4B2CCEA666D8",
+            "canonicalMirrorSha256": "32E3D17DA6CD84DD46193AAD747CDFF246D0995820AB0FAC40A2A23F629A02C5",
+            "metrics": {
+                "occupiedCells": 40,
+                "player1ForwardDepth": 7,
+                "player2ForwardDepth": 13,
+                "forwardDepthDifference": 6,
+                "player1LegalPlacements": 318,
+                "player2LegalPlacements": 365,
+                "legalMoveRatio": 1.1477987421383649,
+                "player1Magnets": 3,
+                "player2Magnets": 3,
+                "magnetDifference": 0,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 1,
+                "player1MeanX": 13.4,
+                "player2MeanX": 2.45,
+                "balanceScore": 602.7569194160463
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 6,
+                    "x": 0,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 2,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 1,
+                    "x": 1,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 5,
+                    "x": 2,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 2,
+                    "x": 1,
+                    "y": 6
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 3,
+                    "y": 21
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 51,
+                    "y": 1
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 6,
+                    "x": 3,
+                    "y": 17
+                }
+            ]
+        },
+        {
+            "openingId": "opening-04-ply-8",
+            "generationSeed": 2026421423,
+            "matchSeed": 2030000004,
+            "plyCount": 8,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "20E1ABDBAD494802BE95FF118A90F7F4BBCECB132C7207BED51F666E75A382F8",
+            "canonicalMirrorSha256": "20E1ABDBAD494802BE95FF118A90F7F4BBCECB132C7207BED51F666E75A382F8",
+            "metrics": {
+                "occupiedCells": 40,
+                "player1ForwardDepth": 2,
+                "player2ForwardDepth": 2,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 244,
+                "player2LegalPlacements": 310,
+                "legalMoveRatio": 1.2704918032786886,
+                "player1Magnets": 2,
+                "player2Magnets": 4,
+                "magnetDifference": 2,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 3,
+                "player1MeanX": 35.8,
+                "player2MeanX": 24.0,
+                "balanceScore": 14.7880814437198
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 30,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 24,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 34,
+                    "y": 0
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "V",
+                    "orientation": 3,
+                    "x": 21,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 2,
+                    "x": 38,
+                    "y": 1
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 39,
+                    "y": 28
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 41,
+                    "y": 1
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 12,
+                    "y": 28
+                }
+            ]
+        },
+        {
+            "openingId": "opening-05-ply-9",
+            "generationSeed": 2026145258,
+            "matchSeed": 2030000005,
+            "plyCount": 9,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "8A2D18DBAAC46FA87DCC4662A1BA0CF2FCF09C9DD95248B01160EFA902BBCA7C",
+            "canonicalMirrorSha256": "8A2D18DBAAC46FA87DCC4662A1BA0CF2FCF09C9DD95248B01160EFA902BBCA7C",
+            "metrics": {
+                "occupiedCells": 45,
+                "player1ForwardDepth": 6,
+                "player2ForwardDepth": 6,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 309,
+                "player2LegalPlacements": 298,
+                "legalMoveRatio": 1.0369127516778523,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 53.16,
+                "player2MeanX": 36.2,
+                "balanceScore": 0.7249558078468181
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 52,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 33,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 1,
+                    "x": 55,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 0,
+                    "x": 36,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 56,
+                    "y": 4
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "V",
+                    "orientation": 0,
+                    "x": 37,
+                    "y": 24
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 0,
+                    "x": 53,
+                    "y": 5
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "U",
+                    "orientation": 1,
+                    "x": 39,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 3,
+                    "x": 50,
+                    "y": 5
+                }
+            ]
+        },
+        {
+            "openingId": "opening-06-ply-9",
+            "generationSeed": 2026184853,
+            "matchSeed": 2030000006,
+            "plyCount": 9,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "308D8A7737B7FB908A9413ECBBD55863153CD4E39D75BE0C2942BC0B55F5C539",
+            "canonicalMirrorSha256": "308D8A7737B7FB908A9413ECBBD55863153CD4E39D75BE0C2942BC0B55F5C539",
+            "metrics": {
+                "occupiedCells": 45,
+                "player1ForwardDepth": 11,
+                "player2ForwardDepth": 7,
+                "forwardDepthDifference": 4,
+                "player1LegalPlacements": 349,
+                "player2LegalPlacements": 348,
+                "legalMoveRatio": 1.0028735632183908,
+                "player1Magnets": 2,
+                "player2Magnets": 3,
+                "magnetDifference": 1,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 29.64,
+                "player2MeanX": 3.05,
+                "balanceScore": 405.05738884855909
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 31,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 7,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 0,
+                    "x": 32,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 3,
+                    "x": 3,
+                    "y": 29
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 32,
+                    "y": 8
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 1,
+                    "x": 1,
+                    "y": 26
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 2,
+                    "x": 29,
+                    "y": 10
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 7,
+                    "x": 1,
+                    "y": 23
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 25,
+                    "y": 10
+                }
+            ]
+        },
+        {
+            "openingId": "opening-07-ply-9",
+            "generationSeed": 2026319476,
+            "matchSeed": 2030000007,
+            "plyCount": 9,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "F84DB838B4297721795C2AF3EDABB55D8B3642FC4A20F14A762B15573FBCAFC2",
+            "canonicalMirrorSha256": "3595193F36262A86AFF7161B4A41756207AC6EB3E8BDEE19A39D751ACB187ED3",
+            "metrics": {
+                "occupiedCells": 45,
+                "player1ForwardDepth": 4,
+                "player2ForwardDepth": 6,
+                "forwardDepthDifference": 2,
+                "player1LegalPlacements": 264,
+                "player2LegalPlacements": 301,
+                "legalMoveRatio": 1.1401515151515152,
+                "player1Magnets": 4,
+                "player2Magnets": 3,
+                "magnetDifference": 1,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 2,
+                "player1MeanX": 9.36,
+                "player2MeanX": 38.05,
+                "balanceScore": 207.6232232320512
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 5,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 57,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 3,
+                    "x": 2,
+                    "y": 0
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 34,
+                    "y": 29
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 1,
+                    "y": 3
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 6,
+                    "x": 31,
+                    "y": 28
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 21,
+                    "y": 0
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 1,
+                    "x": 30,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 3,
+                    "x": 17,
+                    "y": 0
+                }
+            ]
+        },
+        {
+            "openingId": "opening-08-ply-9",
+            "generationSeed": 2026366990,
+            "matchSeed": 2030000008,
+            "plyCount": 9,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "8952798CD49EFC103DCCE760BBC9BCF8C899E8A7C0574F26774F2C82D2C4EE7D",
+            "canonicalMirrorSha256": "86C015495872E5E29E9912A4628BE593A2C01B818BE58B6F6D26CA4079779376",
+            "metrics": {
+                "occupiedCells": 45,
+                "player1ForwardDepth": 8,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 372,
+                "player2LegalPlacements": 316,
+                "legalMoveRatio": 1.1772151898734178,
+                "player1Magnets": 3,
+                "player2Magnets": 2,
+                "magnetDifference": 1,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 8.76,
+                "player2MeanX": 53.25,
+                "balanceScore": 108.26303281372469
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 12,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 53,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 12,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 2,
+                    "x": 52,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 6,
+                    "x": 9,
+                    "y": 4
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 2,
+                    "x": 52,
+                    "y": 21
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 6,
+                    "y": 4
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 56,
+                    "y": 20
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 5,
+                    "x": 5,
+                    "y": 7
+                }
+            ]
+        },
+        {
+            "openingId": "opening-09-ply-10",
+            "generationSeed": 2026265043,
+            "matchSeed": 2030000009,
+            "plyCount": 10,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "199E1F4C86FAA34698F8F358056EB6D784B89D77242C5CC98A5340D0EFDD2B3E",
+            "canonicalMirrorSha256": "199E1F4C86FAA34698F8F358056EB6D784B89D77242C5CC98A5340D0EFDD2B3E",
+            "metrics": {
+                "occupiedCells": 50,
+                "player1ForwardDepth": 6,
+                "player2ForwardDepth": 2,
+                "forwardDepthDifference": 4,
+                "player1LegalPlacements": 365,
+                "player2LegalPlacements": 246,
+                "legalMoveRatio": 1.483739837398374,
+                "player1Magnets": 2,
+                "player2Magnets": 5,
+                "magnetDifference": 3,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 3,
+                "player1MeanX": 5.32,
+                "player2MeanX": 14.4,
+                "balanceScore": 422.8913163530026
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 1,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 6,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 1,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 2,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 2,
+                    "x": 4,
+                    "y": 5
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 12,
+                    "y": 29
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 8,
+                    "y": 4
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "U",
+                    "orientation": 3,
+                    "x": 10,
+                    "y": 28
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 13,
+                    "y": 4
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 42,
+                    "y": 28
+                }
+            ]
+        },
+        {
+            "openingId": "opening-10-ply-10",
+            "generationSeed": 2026288800,
+            "matchSeed": 2030000010,
+            "plyCount": 10,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "C1776AF9F1C22026ED3EF463E2159653E0418462300DC6CF484E460CA8CA8965",
+            "canonicalMirrorSha256": "18FD91C06FF05B6FA2EC823066E2A6DD3A33526CAE68F30229C73F16C4AFA8CD",
+            "metrics": {
+                "occupiedCells": 50,
+                "player1ForwardDepth": 4,
+                "player2ForwardDepth": 6,
+                "forwardDepthDifference": 2,
+                "player1LegalPlacements": 272,
+                "player2LegalPlacements": 296,
+                "legalMoveRatio": 1.088235294117647,
+                "player1Magnets": 2,
+                "player2Magnets": 3,
+                "magnetDifference": 1,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 19.52,
+                "player2MeanX": 19.8,
+                "balanceScore": 206.69114776056126
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 12,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 25,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 1,
+                    "x": 15,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 5,
+                    "x": 22,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 20,
+                    "y": 1
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 3,
+                    "x": 17,
+                    "y": 28
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 3,
+                    "x": 24,
+                    "y": 1
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 2,
+                    "x": 16,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 3,
+                    "x": 26,
+                    "y": 4
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 6,
+                    "x": 19,
+                    "y": 24
+                }
+            ]
+        },
+        {
+            "openingId": "opening-11-ply-10",
+            "generationSeed": 2026375909,
+            "matchSeed": 2030000011,
+            "plyCount": 10,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "E18EC8C15CFDF73E2C921AE30E15C6E0AA6534AE76C5737A011B0DE33BE5E641",
+            "canonicalMirrorSha256": "7FC572F25D56F220C2A78B195FBECE30456BF20D4D3AC8E9B0F25E579B87E993",
+            "metrics": {
+                "occupiedCells": 50,
+                "player1ForwardDepth": 9,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 349,
+                "player2LegalPlacements": 326,
+                "legalMoveRatio": 1.0705521472392639,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 35.76,
+                "player2MeanX": 47.8,
+                "balanceScore": 1.363490816714391
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 6,
+                    "x": 38,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 49,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 38,
+                    "y": 5
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 3,
+                    "x": 46,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 2,
+                    "x": 37,
+                    "y": 8
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 7,
+                    "x": 45,
+                    "y": 25
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 1,
+                    "x": 35,
+                    "y": 6
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 49,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 7,
+                    "x": 31,
+                    "y": 5
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 49,
+                    "y": 21
+                }
+            ]
+        },
+        {
+            "openingId": "opening-12-ply-10",
+            "generationSeed": 2026383828,
+            "matchSeed": 2030000012,
+            "plyCount": 10,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "952CC1B93F89024EAF79E6EC4302D1E126AEC0A6B8BD071316C01449D8422DAF",
+            "canonicalMirrorSha256": "18C065E7E2446B7E8C02527DE2DDE8A818CA2727C17AE2CF92D793A7FC86B0BD",
+            "metrics": {
+                "occupiedCells": 50,
+                "player1ForwardDepth": 8,
+                "player2ForwardDepth": 11,
+                "forwardDepthDifference": 3,
+                "player1LegalPlacements": 297,
+                "player2LegalPlacements": 355,
+                "legalMoveRatio": 1.1952861952861953,
+                "player1Magnets": 3,
+                "player2Magnets": 3,
+                "magnetDifference": 0,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 1,
+                "player1MeanX": 13.16,
+                "player2MeanX": 3.24,
+                "balanceScore": 303.5677130134543
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 21,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 4,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 1,
+                    "x": 18,
+                    "y": 2
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 4,
+                    "x": 4,
+                    "y": 24
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 0,
+                    "x": 14,
+                    "y": 3
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 1,
+                    "y": 23
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 6,
+                    "x": 13,
+                    "y": 7
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 0,
+                    "x": 2,
+                    "y": 20
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 5,
+                    "x": 5,
+                    "y": 19
+                }
+            ]
+        },
+        {
+            "openingId": "opening-13-ply-11",
+            "generationSeed": 2026266043,
+            "matchSeed": 2030000013,
+            "plyCount": 11,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "B658A15F7EEF1EC300F1201114995DF9008483689A6C9F5B4BADEA205E27787A",
+            "canonicalMirrorSha256": "B658A15F7EEF1EC300F1201114995DF9008483689A6C9F5B4BADEA205E27787A",
+            "metrics": {
+                "occupiedCells": 55,
+                "player1ForwardDepth": 10,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 320,
+                "player2LegalPlacements": 322,
+                "legalMoveRatio": 1.00625,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 34.4,
+                "player2MeanX": 50.52,
+                "balanceScore": 100.12461099501272
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 33,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 48,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 3,
+                    "x": 31,
+                    "y": 2
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 4,
+                    "x": 48,
+                    "y": 24
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 33,
+                    "y": 4
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 3,
+                    "x": 49,
+                    "y": 21
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 3,
+                    "x": 36,
+                    "y": 3
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 3,
+                    "x": 52,
+                    "y": 20
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 37,
+                    "y": 6
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "U",
+                    "orientation": 1,
+                    "x": 55,
+                    "y": 21
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 36,
+                    "y": 9
+                }
+            ]
+        },
+        {
+            "openingId": "opening-14-ply-11",
+            "generationSeed": 2026345233,
+            "matchSeed": 2030000014,
+            "plyCount": 11,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "B20D3A79585A8F4E8D4E6FF8D610CCC1FED5995BFE4E762E15DDACCFA141132C",
+            "canonicalMirrorSha256": "66DD2D883A5ACB2EAAFDD804474FFE1462CD236A25855D3EF011B83AA0A13DEF",
+            "metrics": {
+                "occupiedCells": 55,
+                "player1ForwardDepth": 5,
+                "player2ForwardDepth": 5,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 278,
+                "player2LegalPlacements": 299,
+                "legalMoveRatio": 1.0755395683453238,
+                "player1Magnets": 4,
+                "player2Magnets": 4,
+                "magnetDifference": 0,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 2,
+                "player1MeanX": 12.9,
+                "player2MeanX": 27.48,
+                "balanceScore": 1.4564491940009866
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 5,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 27,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 0,
+                    "x": 2,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 3,
+                    "x": 24,
+                    "y": 27
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 5,
+                    "x": 2,
+                    "y": 5
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "U",
+                    "orientation": 0,
+                    "x": 22,
+                    "y": 25
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 5,
+                    "y": 4
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 21,
+                    "y": 27
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 33,
+                    "y": 0
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 43,
+                    "y": 28
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 0,
+                    "x": 30,
+                    "y": 1
+                }
+            ]
+        },
+        {
+            "openingId": "opening-15-ply-11",
+            "generationSeed": 2026424423,
+            "matchSeed": 2030000015,
+            "plyCount": 11,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "F861D082B957C6A4C037447F4AB70B03C803DFB15D8DAF33755074D0D0BFC36C",
+            "canonicalMirrorSha256": "41111E9014F474708F9775E5C64264C7964B91A4C2497C8B34D55390563D5925",
+            "metrics": {
+                "occupiedCells": 55,
+                "player1ForwardDepth": 11,
+                "player2ForwardDepth": 8,
+                "forwardDepthDifference": 3,
+                "player1LegalPlacements": 365,
+                "player2LegalPlacements": 365,
+                "legalMoveRatio": 1.0,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 56.63333333333333,
+                "player2MeanX": 4.32,
+                "balanceScore": 300.0
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 59,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 1,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 3,
+                    "x": 58,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 2,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 4,
+                    "x": 58,
+                    "y": 7
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 3,
+                    "y": 22
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 2,
+                    "x": 57,
+                    "y": 10
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 2,
+                    "x": 6,
+                    "y": 23
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 55,
+                    "y": 8
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 10,
+                    "y": 24
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 0,
+                    "x": 52,
+                    "y": 8
+                }
+            ]
+        },
+        {
+            "openingId": "opening-16-ply-11",
+            "generationSeed": 2026432342,
+            "matchSeed": 2030000016,
+            "plyCount": 11,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "CD7EEB994F91A527C96CBD1AC15EA88D49A8539AF963CEB4CF2A4FA82C0C5F48",
+            "canonicalMirrorSha256": "A3D752B822CA1C673ADDA32647E7A33F481BC4EA3848BDE3A0456EC6AE69A342",
+            "metrics": {
+                "occupiedCells": 55,
+                "player1ForwardDepth": 5,
+                "player2ForwardDepth": 11,
+                "forwardDepthDifference": 6,
+                "player1LegalPlacements": 278,
+                "player2LegalPlacements": 299,
+                "legalMoveRatio": 1.0755395683453238,
+                "player1Magnets": 4,
+                "player2Magnets": 2,
+                "magnetDifference": 2,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 1,
+                "player1MeanX": 27.366666666666668,
+                "player2MeanX": 31.48,
+                "balanceScore": 611.456449194001
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 8,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 34,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 56,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 3,
+                    "x": 30,
+                    "y": 29
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 4,
+                    "x": 59,
+                    "y": 2
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 30,
+                    "y": 26
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 2,
+                    "x": 11,
+                    "y": 1
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 31,
+                    "y": 22
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 14,
+                    "y": 2
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "U",
+                    "orientation": 0,
+                    "x": 32,
+                    "y": 19
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 4,
+                    "x": 17,
+                    "y": 3
+                }
+            ]
+        },
+        {
+            "openingId": "opening-17-ply-12",
+            "generationSeed": 2026140339,
+            "matchSeed": 2030000017,
+            "plyCount": 12,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "D379D24C65E5AD56FFEFF5184972D1D7A694468BCC39480D666F5086DD1027F2",
+            "canonicalMirrorSha256": "B5AB43044B2160BDEA322D4D6C8AD9365241F0A99D9305067460032C3A7D6D77",
+            "metrics": {
+                "occupiedCells": 60,
+                "player1ForwardDepth": 7,
+                "player2ForwardDepth": 8,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 270,
+                "player2LegalPlacements": 285,
+                "legalMoveRatio": 1.0555555555555556,
+                "player1Magnets": 2,
+                "player2Magnets": 3,
+                "magnetDifference": 1,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 2,
+                "player1MeanX": 9.433333333333334,
+                "player2MeanX": 8.4,
+                "balanceScore": 106.08134442540552
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 1,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 2,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 2,
+                    "x": 4,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 6,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 8,
+                    "y": 2
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 18,
+                    "y": 29
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 3,
+                    "x": 12,
+                    "y": 1
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 2,
+                    "x": 10,
+                    "y": 27
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 16,
+                    "y": 2
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "V",
+                    "orientation": 1,
+                    "x": 9,
+                    "y": 23
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 4,
+                    "x": 15,
+                    "y": 5
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 7,
+                    "x": 6,
+                    "y": 21
+                }
+            ]
+        },
+        {
+            "openingId": "opening-18-ply-12",
+            "generationSeed": 2026298719,
+            "matchSeed": 2030000018,
+            "plyCount": 12,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "08355427F66E87D7CAA261B37BD48D0ED2DC383F4F17D69DDC51B6CA4DC5F9BF",
+            "canonicalMirrorSha256": "08355427F66E87D7CAA261B37BD48D0ED2DC383F4F17D69DDC51B6CA4DC5F9BF",
+            "metrics": {
+                "occupiedCells": 60,
+                "player1ForwardDepth": 11,
+                "player2ForwardDepth": 10,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 297,
+                "player2LegalPlacements": 336,
+                "legalMoveRatio": 1.1313131313131313,
+                "player1Magnets": 4,
+                "player2Magnets": 2,
+                "magnetDifference": 2,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 1,
+                "player1MeanX": 38.8,
+                "player2MeanX": 52.0,
+                "balanceScore": 112.4675804232101
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 9,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 55,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 1,
+                    "x": 11,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 4,
+                    "x": 55,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 53,
+                    "y": 1
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 55,
+                    "y": 21
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 1,
+                    "x": 54,
+                    "y": 4
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 5,
+                    "x": 52,
+                    "y": 20
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 2,
+                    "x": 53,
+                    "y": 8
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 3,
+                    "x": 48,
+                    "y": 20
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 7,
+                    "x": 53,
+                    "y": 11
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 48,
+                    "y": 24
+                }
+            ]
+        },
+        {
+            "openingId": "opening-19-ply-12",
+            "generationSeed": 2026393747,
+            "matchSeed": 2030000019,
+            "plyCount": 12,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "A89568089BD265D7D45E71B6D62786E84C704BEAABAD0DF0D0DC860D2EE9F9AF",
+            "canonicalMirrorSha256": "9AB27631B0D842E8E464209DC4681EDDA2342A8C17073E276C9AB5812A476C9C",
+            "metrics": {
+                "occupiedCells": 60,
+                "player1ForwardDepth": 9,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 298,
+                "player2LegalPlacements": 318,
+                "legalMoveRatio": 1.0671140939597315,
+                "player1Magnets": 4,
+                "player2Magnets": 4,
+                "magnetDifference": 0,
+                "player1StartingPieces": 3,
+                "player2StartingPieces": 3,
+                "player1MeanX": 19.3,
+                "player2MeanX": 30.633333333333334,
+                "balanceScore": 1.2991579254954458
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 23,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 29,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 18,
+                    "y": 0
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 5,
+                    "y": 29
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 22,
+                    "y": 4
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 0,
+                    "x": 29,
+                    "y": 25
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 1,
+                    "x": 21,
+                    "y": 7
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 7,
+                    "x": 29,
+                    "y": 21
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 1,
+                    "x": 24,
+                    "y": 8
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 57,
+                    "y": 28
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 6,
+                    "x": 7,
+                    "y": 1
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 7,
+                    "x": 34,
+                    "y": 21
+                }
+            ]
+        },
+        {
+            "openingId": "opening-20-ply-12",
+            "generationSeed": 2026433342,
+            "matchSeed": 2030000020,
+            "plyCount": 12,
+            "expectedCurrentPlayer": false,
+            "stateSha256": "4732E86DBAC62A4C2797A271200224F06ACBA371EABFCEE2D8BC87A395727369",
+            "canonicalMirrorSha256": "4732E86DBAC62A4C2797A271200224F06ACBA371EABFCEE2D8BC87A395727369",
+            "metrics": {
+                "occupiedCells": 60,
+                "player1ForwardDepth": 10,
+                "player2ForwardDepth": 6,
+                "forwardDepthDifference": 4,
+                "player1LegalPlacements": 298,
+                "player2LegalPlacements": 301,
+                "legalMoveRatio": 1.0100671140939597,
+                "player1Magnets": 2,
+                "player2Magnets": 4,
+                "magnetDifference": 2,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 2,
+                "player1MeanX": 41.1,
+                "player2MeanX": 42.63333333333333,
+                "balanceScore": 410.2003355648694
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 46,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 47,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 0,
+                    "x": 43,
+                    "y": 2
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 50,
+                    "y": 28
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 4,
+                    "x": 42,
+                    "y": 6
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 0,
+                    "x": 50,
+                    "y": 24
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 2,
+                    "x": 41,
+                    "y": 9
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 53,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 3,
+                    "x": 37,
+                    "y": 10
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 54,
+                    "y": 27
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 0,
+                    "x": 37,
+                    "y": 8
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 2,
+                    "y": 28
+                }
+            ]
+        },
+        {
+            "openingId": "opening-21-ply-13",
+            "generationSeed": 2026149258,
+            "matchSeed": 2030000021,
+            "plyCount": 13,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "6DAE0C403A9F4D5244C40DD2CF3E56F11C47D872700596015E0AB799FD13FF83",
+            "canonicalMirrorSha256": "45FCA596316E1608B36A02F21B618BE71377FFFC66B9DE25879E760012E4A91B",
+            "metrics": {
+                "occupiedCells": 65,
+                "player1ForwardDepth": 15,
+                "player2ForwardDepth": 16,
+                "forwardDepthDifference": 1,
+                "player1LegalPlacements": 312,
+                "player2LegalPlacements": 334,
+                "legalMoveRatio": 1.0705128205128205,
+                "player1Magnets": 3,
+                "player2Magnets": 4,
+                "magnetDifference": 1,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 2,
+                "player1MeanX": 37.22857142857143,
+                "player2MeanX": 46.0,
+                "balanceScore": 106.36275610334437
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 1,
+                    "x": 38,
+                    "y": 0
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 47,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 41,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 48,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 42,
+                    "y": 5
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 49,
+                    "y": 21
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 42,
+                    "y": 10
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "L",
+                    "orientation": 4,
+                    "x": 49,
+                    "y": 16
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 3,
+                    "x": 18,
+                    "y": 1
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 46,
+                    "y": 14
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 2,
+                    "x": 41,
+                    "y": 14
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 37,
+                    "y": 29
+                },
+                {
+                    "ply": 13,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 2,
+                    "x": 38,
+                    "y": 14
+                }
+            ]
+        },
+        {
+            "openingId": "opening-22-ply-13",
+            "generationSeed": 2026228448,
+            "matchSeed": 2030000022,
+            "plyCount": 13,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "104377774AFA0ED17816DE6EF71BDE5C3E5181B896D4EF8C449F9BAD0E1A6317",
+            "canonicalMirrorSha256": "104377774AFA0ED17816DE6EF71BDE5C3E5181B896D4EF8C449F9BAD0E1A6317",
+            "metrics": {
+                "occupiedCells": 65,
+                "player1ForwardDepth": 16,
+                "player2ForwardDepth": 13,
+                "forwardDepthDifference": 3,
+                "player1LegalPlacements": 349,
+                "player2LegalPlacements": 370,
+                "legalMoveRatio": 1.0601719197707738,
+                "player1Magnets": 2,
+                "player2Magnets": 4,
+                "magnetDifference": 2,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 6.914285714285715,
+                "player2MeanX": 9.266666666666668,
+                "balanceScore": 311.16862166871689
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 14,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 3,
+                    "y": 29
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 3,
+                    "x": 13,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "Y",
+                    "orientation": 5,
+                    "x": 7,
+                    "y": 29
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 1,
+                    "x": 10,
+                    "y": 5
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 2,
+                    "x": 10,
+                    "y": 28
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "Z",
+                    "orientation": 0,
+                    "x": 6,
+                    "y": 6
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 0,
+                    "x": 11,
+                    "y": 24
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "V",
+                    "orientation": 0,
+                    "x": 3,
+                    "y": 8
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "Z",
+                    "orientation": 3,
+                    "x": 12,
+                    "y": 20
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "N",
+                    "orientation": 4,
+                    "x": 1,
+                    "y": 11
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 13,
+                    "y": 17
+                },
+                {
+                    "ply": 13,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 3,
+                    "x": 2,
+                    "y": 15
+                }
+            ]
+        },
+        {
+            "openingId": "opening-23-ply-13",
+            "generationSeed": 2026299719,
+            "matchSeed": 2030000023,
+            "plyCount": 13,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "9FC4F18ECA0E5AB3BFDC275744EADCA8208CEB8B06E3B2BBE0A03DBCF464FCDC",
+            "canonicalMirrorSha256": "06447346C0F643C18F95F737A97AD442342188772452D52C8D95183A788E590B",
+            "metrics": {
+                "occupiedCells": 65,
+                "player1ForwardDepth": 13,
+                "player2ForwardDepth": 9,
+                "forwardDepthDifference": 4,
+                "player1LegalPlacements": 316,
+                "player2LegalPlacements": 349,
+                "legalMoveRatio": 1.1044303797468354,
+                "player1Magnets": 2,
+                "player2Magnets": 2,
+                "magnetDifference": 0,
+                "player1StartingPieces": 1,
+                "player2StartingPieces": 1,
+                "player1MeanX": 22.82857142857143,
+                "player2MeanX": 19.633333333333334,
+                "balanceScore": 401.9865941723103
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 2,
+                    "x": 23,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 0,
+                    "x": 19,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 23,
+                    "y": 4
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 5,
+                    "x": 19,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "F",
+                    "orientation": 2,
+                    "x": 20,
+                    "y": 6
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "T",
+                    "orientation": 0,
+                    "x": 16,
+                    "y": 24
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "L",
+                    "orientation": 6,
+                    "x": 20,
+                    "y": 10
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 0,
+                    "x": 17,
+                    "y": 21
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "T",
+                    "orientation": 2,
+                    "x": 23,
+                    "y": 12
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 21,
+                    "y": 20
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 26,
+                    "y": 11
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "V",
+                    "orientation": 1,
+                    "x": 25,
+                    "y": 21
+                },
+                {
+                    "ply": 13,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 0,
+                    "x": 25,
+                    "y": 9
+                }
+            ]
+        },
+        {
+            "openingId": "opening-24-ply-13",
+            "generationSeed": 2026347233,
+            "matchSeed": 2030000024,
+            "plyCount": 13,
+            "expectedCurrentPlayer": true,
+            "stateSha256": "31A1C30A0000C64C97507FAE9B854AEF702E0EF52144A59DFE9E4FA0239B0F17",
+            "canonicalMirrorSha256": "31A1C30A0000C64C97507FAE9B854AEF702E0EF52144A59DFE9E4FA0239B0F17",
+            "metrics": {
+                "occupiedCells": 65,
+                "player1ForwardDepth": 5,
+                "player2ForwardDepth": 5,
+                "forwardDepthDifference": 0,
+                "player1LegalPlacements": 273,
+                "player2LegalPlacements": 296,
+                "legalMoveRatio": 1.0842490842490842,
+                "player1Magnets": 6,
+                "player2Magnets": 5,
+                "magnetDifference": 1,
+                "player1StartingPieces": 2,
+                "player2StartingPieces": 2,
+                "player1MeanX": 49.542857142857148,
+                "player2MeanX": 34.233333333333337,
+                "balanceScore": 6.617753182782011
+            },
+            "moves": [
+                {
+                    "ply": 1,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 7,
+                    "x": 39,
+                    "y": 1
+                },
+                {
+                    "ply": 2,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 4,
+                    "x": 36,
+                    "y": 28
+                },
+                {
+                    "ply": 3,
+                    "player": false,
+                    "piece": "Y",
+                    "orientation": 1,
+                    "x": 42,
+                    "y": 1
+                },
+                {
+                    "ply": 4,
+                    "player": true,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 36,
+                    "y": 25
+                },
+                {
+                    "ply": 5,
+                    "player": false,
+                    "piece": "I",
+                    "orientation": 1,
+                    "x": 47,
+                    "y": 1
+                },
+                {
+                    "ply": 6,
+                    "player": true,
+                    "piece": "N",
+                    "orientation": 5,
+                    "x": 39,
+                    "y": 26
+                },
+                {
+                    "ply": 7,
+                    "player": false,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 51,
+                    "y": 2
+                },
+                {
+                    "ply": 8,
+                    "player": true,
+                    "piece": "W",
+                    "orientation": 1,
+                    "x": 43,
+                    "y": 27
+                },
+                {
+                    "ply": 9,
+                    "player": false,
+                    "piece": "U",
+                    "orientation": 2,
+                    "x": 51,
+                    "y": 4
+                },
+                {
+                    "ply": 10,
+                    "player": true,
+                    "piece": "P",
+                    "orientation": 5,
+                    "x": 27,
+                    "y": 28
+                },
+                {
+                    "ply": 11,
+                    "player": false,
+                    "piece": "P",
+                    "orientation": 6,
+                    "x": 58,
+                    "y": 1
+                },
+                {
+                    "ply": 12,
+                    "player": true,
+                    "piece": "F",
+                    "orientation": 4,
+                    "x": 24,
+                    "y": 27
+                },
+                {
+                    "ply": 13,
+                    "player": false,
+                    "piece": "X",
+                    "orientation": 0,
+                    "x": 58,
+                    "y": 4
+                }
+            ]
+        }
+    ]
+}

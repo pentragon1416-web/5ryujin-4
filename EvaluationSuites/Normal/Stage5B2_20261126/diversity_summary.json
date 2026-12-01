@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "classificationNote": "Lane, advance and route classes are model-independent geometric proxies, not proof of attack or defense quality.",
+  "preliminary": {"openingCount":20,"plyCounts":{"10":2,"11":2,"12":2,"13":2,"14":2,"15":2,"16":2,"17":2,"8":2,"9":2},"laneClasses":{"central":7,"left-flank":7,"right-flank":6},"advanceClasses":{"balanced":10,"player1-forward":3,"player2-forward":7},"routeClasses":{"converging":10,"separated":10},"player1ToMove":10,"player2ToMove":10,"maximumOccupiedCellJaccard":0.16279069767441862,"meanNearestOccupiedCellJaccard":0.10785931958628366},
+  "confirmation": {"openingCount":100,"plyCounts":{"10":10,"11":10,"12":10,"13":10,"14":10,"15":10,"16":10,"17":10,"8":10,"9":10},"laneClasses":{"central":41,"left-flank":30,"right-flank":29},"advanceClasses":{"balanced":80,"player1-forward":10,"player2-forward":10},"routeClasses":{"converging":34,"separated":66},"player1ToMove":50,"player2ToMove":50,"maximumOccupiedCellJaccard":0.28712871287128711,"meanNearestOccupiedCellJaccard":0.15144266376052121},
+  "crossSuiteMaximumOccupiedCellJaccard": 0.26760563380281688
+}

@@ -1,0 +1,8 @@
+suiteId=normal-opening-suite-v1-20261125
+rulesVersion=goryujin-rules-v1
+randomVersion=xorshift64star-v1
+generatorVersion=model-independent-stratified-v1
+masterSeed=2026112501
+candidateCountPerPly=40
+selectionPolicy=No model or MCTS; official legal moves only; no pass/td; reject finished/immediate-touchdown/extreme candidates; deduplicate exact and horizontal-mirror states; select four per ply by balance then move-sequence diversity.
+suiteSha256=C8FAD8DD46D0A6F5E3F0E4C06443E4AA0EF366D21C89504CF50793423E48DE26

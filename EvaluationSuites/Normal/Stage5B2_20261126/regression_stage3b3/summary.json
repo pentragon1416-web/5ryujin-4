@@ -1,0 +1,263 @@
+{
+    "openingCount": 24,
+    "gameCount": 48,
+    "completedGames": 48,
+    "abnormalGames": 0,
+    "newWins": 26,
+    "newLosses": 22,
+    "draws": 0,
+    "newScoreRate": 0.5416666666666666,
+    "newPlayer1Wins": 16,
+    "newPlayer1Losses": 8,
+    "newPlayer2Wins": 10,
+    "newPlayer2Losses": 14,
+    "newSweepPairs": 4,
+    "splitPairs": 18,
+    "oldSweepPairs": 2,
+    "pairMeanScore": 0.5416666666666666,
+    "randomizationOneSidedP": 0.34375,
+    "bootstrap95Low": 0.4375,
+    "bootstrap95High": 0.6458333333333334,
+    "pairs": [
+        {
+            "openingId": "opening-01-ply-8",
+            "plyCount": 8,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-02-ply-8",
+            "plyCount": 8,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-03-ply-8",
+            "plyCount": 8,
+            "currentPlayer": false,
+            "newPoints": 2.0,
+            "pairScore": 1.0,
+            "firstGameWinner": "new",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-04-ply-8",
+            "plyCount": 8,
+            "currentPlayer": false,
+            "newPoints": 0.0,
+            "pairScore": 0.0,
+            "firstGameWinner": "old",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-05-ply-9",
+            "plyCount": 9,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-06-ply-9",
+            "plyCount": 9,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-07-ply-9",
+            "plyCount": 9,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-08-ply-9",
+            "plyCount": 9,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-09-ply-10",
+            "plyCount": 10,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-10-ply-10",
+            "plyCount": 10,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-11-ply-10",
+            "plyCount": 10,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-12-ply-10",
+            "plyCount": 10,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-13-ply-11",
+            "plyCount": 11,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-14-ply-11",
+            "plyCount": 11,
+            "currentPlayer": true,
+            "newPoints": 2.0,
+            "pairScore": 1.0,
+            "firstGameWinner": "new",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-15-ply-11",
+            "plyCount": 11,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-16-ply-11",
+            "plyCount": 11,
+            "currentPlayer": true,
+            "newPoints": 2.0,
+            "pairScore": 1.0,
+            "firstGameWinner": "new",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-17-ply-12",
+            "plyCount": 12,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-18-ply-12",
+            "plyCount": 12,
+            "currentPlayer": false,
+            "newPoints": 2.0,
+            "pairScore": 1.0,
+            "firstGameWinner": "new",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-19-ply-12",
+            "plyCount": 12,
+            "currentPlayer": false,
+            "newPoints": 0.0,
+            "pairScore": 0.0,
+            "firstGameWinner": "old",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-20-ply-12",
+            "plyCount": 12,
+            "currentPlayer": false,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-21-ply-13",
+            "plyCount": 13,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-22-ply-13",
+            "plyCount": 13,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "old",
+            "secondGameWinner": "new",
+            "valid": true
+        },
+        {
+            "openingId": "opening-23-ply-13",
+            "plyCount": 13,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        },
+        {
+            "openingId": "opening-24-ply-13",
+            "plyCount": 13,
+            "currentPlayer": true,
+            "newPoints": 1.0,
+            "pairScore": 0.5,
+            "firstGameWinner": "new",
+            "secondGameWinner": "old",
+            "valid": true
+        }
+    ]
+}

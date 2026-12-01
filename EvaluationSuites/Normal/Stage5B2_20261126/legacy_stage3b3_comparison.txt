@@ -1,0 +1,9 @@
+status=verified
+purpose=regression-only
+sourcePath=C:\Users\pentr\5ryujin-5\TrainingArtifacts\NormalModelOpeningSuite\suite_v1\opening_suite.json
+sourceFileSha256=C8FAD8DD46D0A6F5E3F0E4C06443E4AA0EF366D21C89504CF50793423E48DE26
+legacySuiteId=normal-opening-suite-v1-20261125
+legacyOpeningCount=24
+replayedUnderCurrentRules=24
+exactOrHorizontalMirrorOverlapWithNew120=0
+eligibleForFormalReuse=false
