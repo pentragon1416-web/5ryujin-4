@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Goryujin.GameCore;
 
@@ -29,6 +30,13 @@ namespace Goryujin.AI
 
         public SelfPlayMatchRecord RunMatch(IRyujinAgent player1, IRyujinAgent player2, int seed)
         {
+            return RunMatch(player1, player2, seed, null);
+        }
+
+        public SelfPlayMatchRecord RunMatch(
+            IRyujinAgent player1, IRyujinAgent player2, int seed,
+            PairedEvaluationOpening opening, CancellationToken cancellation = default)
+        {
             if (player1 == null)
             {
                 throw new ArgumentNullException(nameof(player1));
@@ -39,9 +47,14 @@ namespace Goryujin.AI
                 throw new ArgumentNullException(nameof(player2));
             }
 
-            var state = new GameState();
+            var state = opening?.Replay(rules) ?? new GameState();
             var random = new DeterministicRandom(seed);
             var moves = new List<SelfPlayMoveRecord>();
+            if (opening != null)
+            {
+                foreach (GameMove move in opening.Moves)
+                    moves.Add(new SelfPlayMoveRecord(moves.Count + 1, moves.Count % 2 != 0, move));
+            }
             int passCount = 0;
             SelfPlayTerminationReason terminationReason = SelfPlayTerminationReason.MoveLimitReached;
             string failureMessage = null;
@@ -50,6 +63,7 @@ namespace Goryujin.AI
             {
                 while (!state.IsFinished && moves.Count < MoveLimit)
                 {
+                    cancellation.ThrowIfCancellationRequested();
                     IReadOnlyList<GameMove> legalMoves = rules.GetLegalMoves(state);
                     bool movingPlayer = state.CurrentPlayer;
                     IRyujinAgent agent = movingPlayer ? player2 : player1;
@@ -96,6 +110,10 @@ namespace Goryujin.AI
                 {
                     failureMessage = $"{MoveLimit}手の上限までに対局が終了しませんでした。";
                 }
+            }
+            catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+            {
+                throw;
             }
             catch (Exception exception)
             {

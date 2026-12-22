@@ -13,7 +13,6 @@ public sealed class CpuMatchController : MonoBehaviour
 {
     private const bool HumanPlayer = false;
     private const bool CpuPlayer = true;
-    private const string ModelResourcePath = "AI/policy_value_model";
 
     public static CpuMatchController Active { get; private set; }
 
@@ -233,16 +232,7 @@ public sealed class CpuMatchController : MonoBehaviour
                 return new RandomAgent("cpu-easy-random-v1");
 
             case CpuDifficulty.Hard:
-                IPolicyValueEvaluator evaluator = LoadModel();
-                return new MctsAgent(
-                    iterationCount: 256,
-                    rolloutDepth: evaluator == null ? 10 : 0,
-                    candidateLimit: 24,
-                    id: evaluator == null
-                        ? "cpu-hard-mcts-v1-arrival-v3"
-                        : "cpu-hard-model-v1-arrival-v3",
-                    evaluator: evaluator,
-                    useArrivalEvaluation: true);
+                return HardSearchAgentFactory.Create(LoadModel());
 
             case CpuDifficulty.Normal:
             default:
@@ -257,7 +247,7 @@ public sealed class CpuMatchController : MonoBehaviour
 
     private static IPolicyValueEvaluator LoadModel()
     {
-        TextAsset modelAsset = Resources.Load<TextAsset>(ModelResourcePath);
+        TextAsset modelAsset = Resources.Load<TextAsset>(HardSearchAgentFactory.ModelResourcePath);
         if (modelAsset == null)
         {
             return null;
