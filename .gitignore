@@ -67,6 +67,8 @@ sysinfo.txt
 
 # Generated self-play data and trained models
 /TrainingArtifacts/
+/Assets/Resources/AI/hard_adopted.bytes*
+/Assets/Scripts/AI/Agents/HardModelRelease.Generated.cs*
 
 # Python training cache
 __pycache__/

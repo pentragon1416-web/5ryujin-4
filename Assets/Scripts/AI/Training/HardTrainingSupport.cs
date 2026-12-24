@@ -450,7 +450,7 @@ namespace Goryujin.AI
     /// </summary>
     public sealed class HardModelRepository
     {
-        private const double VerificationTolerance = 0.000000001d;
+        private string CommitPath => Path.Combine(paths.CurrentDirectory, "adoption.sha256");
         private readonly HardTrainingPaths paths;
 
         public HardTrainingPaths Paths => paths;
@@ -462,15 +462,35 @@ namespace Goryujin.AI
 
         public PolicyValueModel LoadCurrentVerified()
         {
-            PolicyValueModel current = LoadVerifiedModel(paths.CurrentModelPath);
-            string archivePath = GetArchivePath(current.Id);
-            if (!File.Exists(archivePath))
-            {
-                throw new InvalidDataException("Currentに対応する採用履歴がありません: " + archivePath);
-            }
-            EnsureHash(archivePath, ComputeSha256(paths.CurrentModelPath));
-            return current;
+            return ReadCurrent(out _);
         }
+
+        public HardModelManifest RequireCurrentManifest()
+        {
+            ReadCurrent(out var record);
+            return record ?? throw new InvalidDataException("旧HARD履歴の正式採用条件は未確認です。本番収録できません。");
+        }
+
+        private PolicyValueModel ReadCurrent(out HardModelManifest record)
+        {
+            var model = PolicyValueModel.LoadHard(paths.CurrentModelPath);
+            string archive = GetArchivePath(model.Id);
+            EnsureHash(archive, model.SourceSha256);
+            string manifest = archive + ".manifest";
+            record = null;
+            // 旧形式は評価相手としてのみ使用可能。片方だけ存在する場合は更新途中または破損。
+            if (File.Exists(CommitPath) || File.Exists(manifest))
+            {
+                if (!File.Exists(CommitPath) || !File.Exists(manifest))
+                    throw new InvalidDataException("HARD採用記録が不完全です。Currentと履歴を確認してください。");
+                record = HardModelManifest.Parse(ReadExact(manifest), ReadExact(CommitPath));
+                record.RequireSame(model);
+            }
+            return model;
+        }
+
+        private static string ReadExact(string path) =>
+            new UTF8Encoding(false, true).GetString(File.ReadAllBytes(path));
 
         public HardModelUpdateResult TryAdopt(
             ModelEvaluationResult evaluation,
@@ -480,95 +500,106 @@ namespace Goryujin.AI
             Action<HardModelUpdateStage> stageHook = null)
         {
             if (evaluation == null) throw new ArgumentNullException(nameof(evaluation));
-            return evaluation.IsAccepted
-                ? Adopt(candidatePath, candidateModelId, incumbentModelId, stageHook)
-                : null;
+            if (!evaluation.IsAccepted) return null;
+            string source = paths.RequireInsideRuns(candidatePath, "候補モデル");
+            var record = HardModelManifest.Create(evaluation);
+            var previous = evaluation.EvaluatedIncumbent;
+            if (record.ModelId != candidateModelId || previous.Id != incumbentModelId)
+                throw new InvalidDataException("候補または現行のIDが評価と一致しません。");
+
+            using (File.Open(CommitPath + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None))
+            {
+                var current = ReadCurrent(out var oldRecord);
+                if (current.Id != previous.Id || current.SourceSha256 != previous.SourceSha256)
+                    throw new InvalidDataException("評価後にCurrentが変更されました。");
+                record.RequireSame(PolicyValueModel.LoadHard(source));
+                return Commit(source, record, previous, oldRecord, stageHook);
+            }
         }
 
-        public HardModelUpdateResult Adopt(
-            string candidatePath,
-            string candidateModelId,
-            string incumbentModelId,
-            Action<HardModelUpdateStage> stageHook = null)
+        private HardModelUpdateResult Commit(string source, HardModelManifest record,
+            PolicyValueModel previous, HardModelManifest oldRecord, Action<HardModelUpdateStage> stageHook)
         {
-            string fullCandidatePath = paths.RequireInsideRuns(candidatePath, "候補モデル");
-            if (!File.Exists(paths.CurrentModelPath))
-            {
-                throw new FileNotFoundException("現在のHard採用モデルがありません。", paths.CurrentModelPath);
-            }
-
-            PolicyValueModel incumbent = LoadVerifiedModel(paths.CurrentModelPath);
-            PolicyValueModel candidate = LoadVerifiedModel(fullCandidatePath);
-            if (!string.Equals(incumbent.Id, incumbentModelId, StringComparison.Ordinal))
-            {
-                throw new InvalidDataException("CurrentモデルIDが評価時のモデルIDと一致しません。");
-            }
-            if (!string.Equals(candidate.Id, candidateModelId, StringComparison.Ordinal))
-            {
-                throw new InvalidDataException("候補モデルIDが評価時のモデルIDと一致しません。");
-            }
-
-            Directory.CreateDirectory(paths.CurrentDirectory);
-            Directory.CreateDirectory(paths.AdoptedDirectory);
-
-            string previousHash = ComputeSha256(paths.CurrentModelPath);
-            string candidateHash = ComputeSha256(fullCandidatePath);
-            string previousArchivePath = EnsureArchived(
-                paths.CurrentModelPath,
-                incumbent.Id,
-                previousHash,
-                out _);
-            string adoptedPath = EnsureArchived(
-                fullCandidatePath,
-                candidate.Id,
-                candidateHash,
-                out bool candidateArchiveCreated);
-            stageHook?.Invoke(HardModelUpdateStage.ArchivesVerified);
-
-            string temporaryPath = paths.CurrentModelPath + ".new-" + Guid.NewGuid().ToString("N");
-            string rollbackPath = paths.CurrentModelPath + ".rollback-" + Guid.NewGuid().ToString("N");
-            bool currentReplaced = false;
+            string previousArchive = GetArchivePath(previous.Id);
+            string archive = GetArchivePath(record.ModelId);
+            string manifest = archive + ".manifest";
+            string suffix = Guid.NewGuid().ToString("N");
+            string temporary = paths.CurrentModelPath + ".new-" + suffix;
+            string rollback = paths.CurrentModelPath + ".rollback-" + suffix;
+            string pending = CommitPath + ".new-" + suffix;
+            bool replaced = false;
+            bool archiveCreated = false;
+            bool manifestCreated = false;
             try
             {
-                File.Copy(adoptedPath, temporaryPath, false);
-                EnsureHash(temporaryPath, candidateHash);
-                File.Replace(temporaryPath, paths.CurrentModelPath, rollbackPath, true);
-                currentReplaced = true;
-                stageHook?.Invoke(HardModelUpdateStage.CurrentReplaced);
-
-                EnsureHash(paths.CurrentModelPath, candidateHash);
-                PolicyValueModel reloaded = LoadVerifiedModel(paths.CurrentModelPath);
-                if (!string.Equals(reloaded.Id, candidate.Id, StringComparison.Ordinal))
+                if (File.Exists(archive) || File.Exists(manifest))
+                    throw new InvalidDataException("同じIDのHARD履歴があります。上書きできません。");
+                ArchiveNew(source, archive, record.Sha256);
+                archiveCreated = true;
+                using (var writer = new StreamWriter(File.Open(manifest, FileMode.CreateNew, FileAccess.Write),
+                    new UTF8Encoding(false)))
                 {
-                    throw new InvalidDataException("更新後のCurrentモデルIDが候補と一致しません。");
+                    manifestCreated = true;
+                    writer.Write(record.Text);
                 }
+                File.WriteAllText(pending, record.Digest, new UTF8Encoding(false));
+                HardModelManifest.Parse(ReadExact(manifest), ReadExact(pending));
+                stageHook?.Invoke(HardModelUpdateStage.ArchivesVerified);
+
+                File.Copy(archive, temporary, false);
+                EnsureHash(temporary, record.Sha256);
+                EnsureHash(paths.CurrentModelPath, previous.SourceSha256);
+                File.Replace(temporary, paths.CurrentModelPath, rollback, true);
+                replaced = true;
+                stageHook?.Invoke(HardModelUpdateStage.CurrentReplaced);
+                record.RequireSame(PolicyValueModel.LoadHard(paths.CurrentModelPath));
                 stageHook?.Invoke(HardModelUpdateStage.CurrentVerified);
 
-                File.Delete(rollbackPath);
-                return new HardModelUpdateResult(
-                    previousArchivePath,
-                    adoptedPath,
-                    paths.CurrentModelPath,
-                    previousHash,
-                    candidateHash);
+                EnsureHash(source, record.Sha256);
+                EnsureHash(archive, record.Sha256);
+                EnsureHash(paths.CurrentModelPath, record.Sha256);
+                EnsureHash(previousArchive, previous.SourceSha256);
+                EnsureHash(rollback, previous.SourceSha256);
+                EnsureHash(manifest, record.Digest);
+                if (ReadExact(pending) != record.Digest)
+                    throw new InvalidDataException("採用確定前に記録が変更されました。");
+                var result = new HardModelUpdateResult(previousArchive, archive,
+                    paths.CurrentModelPath, previous.SourceSha256, record.Sha256);
+
+                // 最後の同一ディレクトリ内の移動・置換だけが確定点。それまでは新Currentを収録できない。
+                if (oldRecord == null)
+                    File.Move(pending, CommitPath);
+                else
+                {
+                    if (ReadExact(CommitPath) != oldRecord.Digest)
+                        throw new InvalidDataException("旧採用記録が変更されました。");
+                    File.Replace(pending, CommitPath, CommitPath + ".previous-" + suffix, true);
+                }
+                RemoveTemporary(rollback);
+                return result;
             }
             catch
             {
-                if (currentReplaced)
-                {
-                    RestoreCurrent(rollbackPath, previousHash);
-                }
-                if (candidateArchiveCreated && File.Exists(adoptedPath))
-                {
-                    File.Delete(adoptedPath);
-                }
+                // 復元に失敗した場合は旧本体の退避ファイルと両世代の履歴を残す。
+                if (replaced) RestoreCurrent(rollback, previous.SourceSha256);
+                if (manifestCreated) File.Delete(manifest);
+                if (archiveCreated) File.Delete(archive);
+                RemoveTemporary(rollback);
                 throw;
             }
             finally
             {
-                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
-                if (File.Exists(rollbackPath)) File.Delete(rollbackPath);
+                RemoveTemporary(temporary);
+                RemoveTemporary(pending);
             }
+        }
+
+        private static void RemoveTemporary(string path)
+        {
+            // 確定済みの更新を一時ファイルの削除失敗で巻き戻さない。
+            try { File.Delete(path); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
         }
 
         public static string ComputeSha256(string path)
@@ -580,33 +611,18 @@ namespace Goryujin.AI
             }
         }
 
-        private string EnsureArchived(
-            string sourcePath,
-            string modelId,
-            string expectedHash,
-            out bool created)
+        private static void ArchiveNew(string sourcePath, string archivePath, string expectedHash)
         {
-            string archivePath = GetArchivePath(modelId);
-            if (File.Exists(archivePath))
-            {
-                EnsureHash(archivePath, expectedHash);
-                created = false;
-                return archivePath;
-            }
-
             string temporaryPath = archivePath + ".tmp-" + Guid.NewGuid().ToString("N");
             try
             {
                 File.Copy(sourcePath, temporaryPath, false);
                 EnsureHash(temporaryPath, expectedHash);
                 File.Move(temporaryPath, archivePath);
-                EnsureHash(archivePath, expectedHash);
-                created = true;
-                return archivePath;
             }
             finally
             {
-                if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+                RemoveTemporary(temporaryPath);
             }
         }
 
@@ -642,16 +658,6 @@ namespace Goryujin.AI
                 .Select(character => invalid.Contains(character) ? '_' : character)
                 .ToArray());
             return System.IO.Path.Combine(paths.AdoptedDirectory, safeId + ".json");
-        }
-
-        private static PolicyValueModel LoadVerifiedModel(string path)
-        {
-            PolicyValueModel model = PolicyValueModel.Load(path);
-            if (!model.VerifyEmbeddedPrediction(VerificationTolerance, out string message))
-            {
-                throw new InvalidDataException("モデル照合に失敗しました: " + message);
-            }
-            return model;
         }
 
         private static void EnsureHash(string path, string expectedHash)

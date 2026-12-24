@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using Goryujin.GameCore;
 
@@ -17,6 +18,9 @@ namespace Goryujin.AI
         private readonly VerificationData verification;
 
         public string Id { get; }
+        // HARDのみ。照合したバイト列から生成したインスタンスに限り値を保持します。
+        public string SourceSha256 { get; private set; }
+        public int SourceSize { get; private set; }
         public int HiddenSize => valueNetwork.HiddenSize;
 
         private PolicyValueModel(
@@ -39,6 +43,36 @@ namespace Goryujin.AI
             {
                 return Read(reader);
             }
+        }
+
+        public static PolicyValueModel LoadHard(string path)
+        {
+            return ReadHard(File.ReadAllBytes(path), null);
+        }
+
+        internal static PolicyValueModel ReadHard(byte[] bytes, HardModelManifest expected)
+        {
+            if (bytes == null || bytes.Length == 0)
+                throw new InvalidDataException("HARDモデルがありません。");
+            string hash;
+            using (var sha = SHA256.Create())
+                hash = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "");
+            if (expected != null && (hash != expected.Sha256 || bytes.Length != expected.Size))
+                throw new InvalidDataException("HARDモデルのSHA-256またはサイズが採用記録と違います。");
+
+            PolicyValueModel model;
+            using (var stream = new MemoryStream(bytes, false))
+            using (var reader = new StreamReader(stream, new UTF8Encoding(true, true), false))
+                model = Read(reader);
+            if (string.IsNullOrWhiteSpace(model.Id) || (expected != null && model.Id != expected.ModelId))
+                throw new InvalidDataException("HARDモデルIDが不正または採用記録と違います。");
+            if (model.verification == null || model.verification.Moves.Count == 0)
+                throw new InvalidDataException("HARDモデルの推論検査データがありません。");
+            if (!model.VerifyEmbeddedPrediction(1e-9, out string detail))
+                throw new InvalidDataException("HARDモデルの推論検査に失敗しました。" + detail);
+            model.SourceSha256 = hash;
+            model.SourceSize = bytes.Length;
+            return model;
         }
 
         public static PolicyValueModel Read(TextReader reader)

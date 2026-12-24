@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using Goryujin.AI;
 using Goryujin.GameCore;
 using UnityEngine;
@@ -25,9 +24,11 @@ public sealed class CpuMatchController : MonoBehaviour
     private MessageController messageController;
     private Coroutine cpuTurnCoroutine;
     private bool isThinking;
+    private bool isHard;
+    private bool stopped;
 
     public bool IsThinking => isThinking;
-    public bool IsFinished => state != null && state.IsFinished;
+    public bool IsFinished => stopped || (state != null && state.IsFinished);
     public string AgentId => agent != null ? agent.Id : string.Empty;
 
     public void Initialize(
@@ -50,8 +51,18 @@ public sealed class CpuMatchController : MonoBehaviour
         moveDataLoader = loader;
         pieceCursor = cursor;
         messageController = messages;
+        isHard = difficulty == CpuDifficulty.Hard;
+        stopped = false;
+        try
+        {
+            agent = CreateAgent(difficulty);
+        }
+        catch (Exception exception) when (isHard)
+        {
+            StopHard("HARD unavailable\nModel check failed", exception);
+            return;
+        }
         state = new GameState();
-        agent = CreateAgent(difficulty);
         random = new DeterministicRandom(unchecked(Environment.TickCount));
 
         GameRecord.ResetMoveDataList();
@@ -163,6 +174,11 @@ public sealed class CpuMatchController : MonoBehaviour
         }
         catch (Exception exception)
         {
+            if (isHard)
+            {
+                StopHard("HARD stopped\nCPU error", exception);
+                yield break;
+            }
             Debug.LogError("CPUの思考中にエラーが発生しました: " + exception);
             selectedMove = GameMove.Pass();
         }
@@ -232,7 +248,9 @@ public sealed class CpuMatchController : MonoBehaviour
                 return new RandomAgent("cpu-easy-random-v1");
 
             case CpuDifficulty.Hard:
-                return HardSearchAgentFactory.Create(LoadModel());
+                var release = HardModelRelease.RequireRecord();
+                var asset = Resources.Load<TextAsset>(HardSearchAgentFactory.HardResourcePath);
+                return HardModelRelease.CreateAgent(release, asset == null ? null : asset.bytes);
 
             case CpuDifficulty.Normal:
             default:
@@ -245,26 +263,20 @@ public sealed class CpuMatchController : MonoBehaviour
         }
     }
 
-    private static IPolicyValueEvaluator LoadModel()
+    private void StopHard(string reason, Exception error)
     {
-        TextAsset modelAsset = Resources.Load<TextAsset>(HardSearchAgentFactory.ModelResourcePath);
-        if (modelAsset == null)
-        {
-            return null;
-        }
-
-        try
-        {
-            using (var reader = new StringReader(modelAsset.text))
-            {
-                return PolicyValueModel.Read(reader);
-            }
-        }
-        catch (Exception exception)
-        {
-            Debug.LogWarning("CPUモデルを読み込めないためMCTSだけで対戦します: " + exception.Message);
-            return null;
-        }
+        // Activeを維持し、通常のローカル対局への入力の流入も防ぐ。
+        stopped = true;
+        state = null;
+        agent = null;
+        isThinking = false;
+        cpuTurnCoroutine = null;
+        pieceCursor.SetCanOperate(false);
+        pieceCursor.enabled = false;
+        Timer.StopCounter();
+        Debug.LogError("HARD対戦を中止しました。" + reason + "\n" + error);
+        // MainSceneのメッセージ用フォントと既存の英語表示に合わせる。
+        messageController?.ShowMessage(reason + "\nReturn to HOME");
     }
 
     private void OnDestroy()

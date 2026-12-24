@@ -6,6 +6,9 @@ namespace Goryujin.AI
     public static class HardSearchAgentFactory
     {
         public const string ModelResourcePath = "AI/policy_value_model";
+        public const string HardResourcePath = "AI/hard_adopted";
+        internal static string SearchId => FormattableString.Invariant(
+            $"hard-c-v1/i{Iterations}/c{CandidateLimit}/d{ModelRolloutDepth}/pass{AllowVoluntaryPass}/sample0/arrival-v3/interference/puctBits{BitConverter.DoubleToInt64Bits(MctsAgent.DefaultExplorationConstant):X16}");
         internal const int Iterations = 256;
         internal const int CandidateLimit = 24;
         internal const int ModelRolloutDepth = 0;

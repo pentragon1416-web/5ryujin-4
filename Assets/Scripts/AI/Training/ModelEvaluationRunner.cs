@@ -35,7 +35,7 @@ namespace Goryujin.AI
                 settings.FirstSeed,
                 alternateSeats: true,
                 maxDegreeOfParallelism: settings.WorkerCount);
-            return ModelEvaluationResult.FromSeries(series, settings.MinimumWinRate);
+            return ModelEvaluationResult.FromEvaluation(series, settings, candidate, incumbent);
         }
 
         private static MctsAgent CreateAgent(
@@ -62,6 +62,8 @@ namespace Goryujin.AI
 
     public sealed class ModelEvaluationSettings
     {
+        public const int HardGameCount = 40;
+        public const double HardMinimumWinRate = 0.55d;
         public int GameCount { get; }
         public int FirstSeed { get; }
         public int IterationCount { get; }
@@ -125,6 +127,25 @@ namespace Goryujin.AI
 
     public sealed class ModelEvaluationResult
     {
+        internal PolicyValueModel EvaluatedCandidate { get; private set; }
+        internal PolicyValueModel EvaluatedIncumbent { get; private set; }
+        internal ModelEvaluationSettings HardSettings { get; private set; }
+
+        // 集計だけの FromSeries には採用権限を与えない。探索が使った不変のモデルに結び付ける。
+        internal static ModelEvaluationResult FromEvaluation(
+            SelfPlaySeriesResult series, ModelEvaluationSettings settings,
+            IPolicyValueEvaluator candidate, IPolicyValueEvaluator incumbent)
+        {
+            var result = FromSeries(series, settings.MinimumWinRate);
+            if (settings.IsHardAdoption)
+            {
+                result.EvaluatedCandidate = candidate as PolicyValueModel;
+                result.EvaluatedIncumbent = incumbent as PolicyValueModel;
+                result.HardSettings = settings;
+            }
+            return result;
+        }
+
         public SelfPlaySeriesResult Series { get; }
         public int CandidateWins { get; }
         public int IncumbentWins { get; }

@@ -15,8 +15,8 @@ using ProcessStartInfo = System.Diagnostics.ProcessStartInfo;
 /// </summary>
 public sealed class HumanLearningWindow : EditorWindow
 {
-    private const double MinimumWinRate = 0.55d;
-    private const int EvaluationGameCount = 40;
+    private const double MinimumWinRate = ModelEvaluationSettings.HardMinimumWinRate;
+    private const int EvaluationGameCount = ModelEvaluationSettings.HardGameCount;
 
     private string pythonExecutable = FindDefaultPythonExecutable();
     private string humanTrainingDirectory = "TrainingArtifacts/Hard/Human";
@@ -224,7 +224,7 @@ public sealed class HumanLearningWindow : EditorWindow
                 }
             }
 
-            PolicyValueModel candidate = LoadVerifiedModel(candidatePath);
+            PolicyValueModel candidate = PolicyValueModel.LoadHard(candidatePath);
 
             EditorUtility.DisplayProgressBar(
                 "HARD CPU人間学習",
@@ -260,6 +260,8 @@ public sealed class HumanLearningWindow : EditorWindow
                 selectionMode = trainingSelectionMode.ToString(),
                 incumbentModelId = incumbent.Id,
                 candidateModelId = candidate.Id,
+                candidateSha256 = candidate.SourceSha256,
+                incumbentSha256 = incumbent.SourceSha256,
                 evaluationGameCount = evaluation.Series.GameCount,
                 candidateFirstGames = candidateFirstGames,
                 candidateSecondGames = candidateSecondGames,
@@ -268,7 +270,8 @@ public sealed class HumanLearningWindow : EditorWindow
                 failureCount = evaluation.FailureCount,
                 candidateWinRate = evaluation.CandidateWinRate,
                 minimumWinRate = MinimumWinRate,
-                accepted = evaluation.IsAccepted,
+                evaluationAccepted = evaluation.IsAccepted,
+                accepted = false,
                 seed = randomSeed,
                 epochs = epochs,
                 learningRate = learningRate,
@@ -290,13 +293,16 @@ public sealed class HumanLearningWindow : EditorWindow
                     candidate.Id,
                     incumbent.Id);
                 modelUpdated = true;
+                report.accepted = true;
+                File.WriteAllText(reportPath, JsonUtility.ToJson(report, true) + Environment.NewLine,
+                    new UTF8Encoding(false));
             }
 
             Debug.Log(
                 $"HARD CPU人間学習完了: {trainingFiles.Length}ファイル\n"
                 + $"{evaluation}\n記録: {reportPath}\n{standardOutput}");
             string resultMessage = evaluation.IsAccepted
-                ? "候補を採用し、HARD CPUモデルを更新しました。"
+                ? "候補を採用し、Currentを更新しました。本番収録は別途必要です。"
                 : "候補は不採用です。現行HARD CPUモデルは変更していません。";
             EditorUtility.DisplayDialog(
                 "HARD CPU人間学習完了",
@@ -310,7 +316,7 @@ public sealed class HumanLearningWindow : EditorWindow
             Debug.LogException(exception);
             string modelState = modelUpdated
                 ? "候補モデルへの置き換え後にエラーが発生しました。HARD CPUモデルの内容を確認してください。"
-                : "処理を中止しました。現行HARD CPUモデルは変更していません。";
+                : "処理を中止しました。採用の確定状況はCurrentと採用履歴を確認してください。";
             EditorUtility.DisplayDialog(
                 "HARD CPU人間学習エラー",
                 modelState + "\n\n" + exception.Message,
@@ -320,16 +326,6 @@ public sealed class HumanLearningWindow : EditorWindow
         {
             EditorUtility.ClearProgressBar();
         }
-    }
-
-    private static PolicyValueModel LoadVerifiedModel(string path)
-    {
-        PolicyValueModel model = PolicyValueModel.Load(path);
-        if (!model.VerifyEmbeddedPrediction(0.000000001d, out string message))
-        {
-            throw new InvalidDataException("モデル照合に失敗しました: " + message);
-        }
-        return model;
     }
 
     private static string ResolvePythonExecutable(string configuredExecutable)
@@ -395,6 +391,8 @@ public sealed class HumanLearningWindow : EditorWindow
         public string selectionMode;
         public string incumbentModelId;
         public string candidateModelId;
+        public string candidateSha256;
+        public string incumbentSha256;
         public int evaluationGameCount;
         public int candidateFirstGames;
         public int candidateSecondGames;
@@ -403,6 +401,7 @@ public sealed class HumanLearningWindow : EditorWindow
         public int failureCount;
         public double candidateWinRate;
         public double minimumWinRate;
+        public bool evaluationAccepted;
         public bool accepted;
         public int seed;
         public int epochs;

@@ -938,7 +938,7 @@ namespace Goryujin.AI.Tests
             }
         }
 
-        private static string BuildZeroModelJson()
+        internal static string BuildZeroModelJson()
         {
             var builder = new StringBuilder();
             builder.Append("{\"formatVersion\":1,\"id\":\"zero-test\"");

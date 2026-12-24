@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using Goryujin.GameCore;
 using NUnit.Framework;
 
@@ -163,7 +165,8 @@ namespace Goryujin.AI.Tests
             File.Copy(fixture.CandidatePath, outsideCandidate);
 
             Assert.That(
-                () => fixture.Repository.Adopt(
+                () => fixture.Repository.TryAdopt(
+                    Evaluated(fixture),
                     outsideCandidate,
                     fixture.CandidateId,
                     fixture.IncumbentId),
@@ -194,7 +197,7 @@ namespace Goryujin.AI.Tests
         public void AcceptedModel_ProtectsOldModelUpdatesCurrentAndReloadsAfterRestart()
         {
             ModelFixture fixture = CreateModelFixture();
-            ModelEvaluationResult accepted = BuildEvaluation(candidateWins: 22);
+            ModelEvaluationResult accepted = Evaluated(fixture);
 
             HardModelUpdateResult result = fixture.Repository.TryAdopt(
                 accepted,
@@ -244,7 +247,8 @@ namespace Goryujin.AI.Tests
             ModelFixture fixture = CreateModelFixture();
 
             Assert.That(
-                () => fixture.Repository.Adopt(
+                () => fixture.Repository.TryAdopt(
+                    Evaluated(fixture),
                     fixture.CandidatePath,
                     fixture.CandidateId,
                     fixture.IncumbentId,
@@ -270,11 +274,8 @@ namespace Goryujin.AI.Tests
 
         private ModelFixture CreateModelFixture()
         {
-            string sourceModelPath = Path.GetFullPath(Path.Combine(
-                "TrainingArtifacts",
-                "Hard",
-                "Current",
-                "human_policy_model.json"));
+            string sourceModelPath = Path.Combine(temporaryRoot, "zero.json");
+            File.WriteAllText(sourceModelPath, SelfPlayTests.BuildZeroModelJson());
             PolicyValueModel sourceModel = PolicyValueModel.Load(sourceModelPath);
             string hardRoot = Path.Combine(temporaryRoot, "TrainingArtifacts", "Hard");
             var repository = new HardModelRepository(hardRoot);
@@ -302,6 +303,191 @@ namespace Goryujin.AI.Tests
                 candidateId,
                 candidatePath,
                 HardModelRepository.ComputeSha256(repository.Paths.CurrentModelPath));
+        }
+
+        // 本物の40局を実行せず、採用評価終了時と同じ内部処理に合成結果を渡す。
+        private static ModelEvaluationResult Evaluated(ModelFixture fixture)
+        {
+            var complete = typeof(ModelEvaluationResult).GetMethod(
+                "FromEvaluation", BindingFlags.Static | BindingFlags.NonPublic);
+            return (ModelEvaluationResult)complete.Invoke(null, new object[]
+            {
+                BuildEvaluation(22).Series, ModelEvaluationSettings.ForHardAdoption(40, 1000, 1, 0.55),
+                PolicyValueModel.LoadHard(fixture.CandidatePath), fixture.Repository.LoadCurrentVerified()
+            });
+        }
+
+        private static HardModelManifest CommitFixture(ModelFixture fixture)
+        {
+            fixture.Repository.TryAdopt(Evaluated(fixture), fixture.CandidatePath,
+                fixture.CandidateId, fixture.IncumbentId);
+            return fixture.Repository.RequireCurrentManifest();
+        }
+
+        [Test]
+        public void Identity_ApprovedBytesProduceIdenticalPredictionsAndSearch()
+        {
+            var f = CreateModelFixture();
+            var evaluated = PolicyValueModel.LoadHard(f.CandidatePath);
+            var record = CommitFixture(f);
+            var bytes = File.ReadAllBytes(f.CandidatePath);
+            var runtime = HardModelRelease.CreateAgent(record, bytes);
+            var loaded = (PolicyValueModel)runtime.Evaluator;
+            Assert.That(loaded.Id, Is.EqualTo(evaluated.Id));
+            Assert.That(record.Sha256, Is.EqualTo(evaluated.SourceSha256));
+            Assert.That(loaded.SourceSha256, Is.EqualTo(record.Sha256));
+            Assert.That(record.Size, Is.EqualTo(bytes.Length));
+            bytes[0] = 0;
+            var rules = new GameRules();
+            var state = new GameState();
+            var moves = rules.GetLegalMoves(state);
+            var prediction = evaluated.Predict(state, moves, rules.ShapeCatalog);
+            var actual = loaded.Predict(state, moves, rules.ShapeCatalog);
+            Assert.That(actual.Value, Is.EqualTo(prediction.Value));
+            Assert.That(actual.Policy, Is.EqualTo(prediction.Policy));
+            var agent = HardSearchAgentFactory.CreateForAdoption(evaluated, "candidate");
+            Assert.That(runtime.SelectMove(state, moves, rules, new DeterministicRandom(75)),
+                Is.EqualTo(agent.SelectMove(state, moves, rules, new DeterministicRandom(75))));
+            var a = runtime.LastSearchStatistics.Moves;
+            var b = agent.LastSearchStatistics.Moves;
+            Assert.That(a.Select(x => x.Move), Is.EqualTo(b.Select(x => x.Move)));
+            Assert.That(a.Select(x => x.Visits), Is.EqualTo(b.Select(x => x.Visits)));
+            Assert.That(a.Select(x => x.MeanValue), Is.EqualTo(b.Select(x => x.MeanValue)));
+        }
+
+        [TestCase("missing")]
+        [TestCase("truncated")]
+        [TestCase("old")]
+        [TestCase("one-byte")]
+        [TestCase("different-id")]
+        [TestCase("same-id")]
+        public void Identity_RejectsWrongResource(string fault)
+        {
+            var f = CreateModelFixture();
+            var record = CommitFixture(f);
+            string json = File.ReadAllText(f.CandidatePath);
+            byte[] bytes = Encoding.UTF8.GetBytes(json);
+            switch (fault)
+            {
+                case "missing": bytes = null; break;
+                case "truncated": bytes = bytes.Take(20).ToArray(); break;
+                case "old": bytes = File.ReadAllBytes(Path.Combine(f.Repository.Paths.AdoptedDirectory,
+                    f.IncumbentId + ".json")); break;
+                case "one-byte": bytes[bytes.Length - 1] ^= 1; break;
+                case "different-id": bytes = Encoding.UTF8.GetBytes(json.Replace(f.CandidateId, "another")); break;
+                case "same-id": bytes = Encoding.UTF8.GetBytes(json.Replace("outputBias\":0", "outputBias\":1")); break;
+            }
+            Assert.Throws<InvalidDataException>(() => HardModelRelease.CreateAgent(record, bytes));
+        }
+
+        [TestCase("formatVersion\":1", "formatVersion\":2")]
+        [TestCase("policy-value-v1", "policy-value-v2")]
+        [TestCase("rules-v1", "rules-v2")]
+        [TestCase("state-v1", "state-v2")]
+        [TestCase("action-v1", "action-v2")]
+        [TestCase("stateFeatureCount\":393", "stateFeatureCount\":392")]
+        [TestCase("moveFeatureCount\":21", "moveFeatureCount\":20")]
+        [TestCase("0.5,0.5", "0.4,0.6")]
+        [TestCase("verification", "absent")]
+        [TestCase("}}", "}")]
+        public void Identity_RejectsInvalidDataEvenWithMatchingDigest(string before, string after)
+        {
+            var f = CreateModelFixture();
+            var record = CommitFixture(f);
+            string json = File.ReadAllText(f.CandidatePath);
+            Assert.That(json, Does.Contain(before));
+            File.WriteAllText(f.CandidatePath, json.Replace(before, after));
+            var data = File.ReadAllBytes(f.CandidatePath);
+            string text = record.Text.Replace(record.Sha256, HardModelRepository.ComputeSha256(f.CandidatePath))
+                .Replace("size=" + record.Size, "size=" + data.Length);
+            var synthetic = Reparse(text);
+            Assert.Catch(() => HardModelRelease.CreateAgent(synthetic, data));
+        }
+
+        private HardModelManifest Reparse(string text)
+        {
+            string file = Path.Combine(temporaryRoot, "synthetic.manifest");
+            File.WriteAllText(file, text, new UTF8Encoding(false));
+            return HardModelManifest.Parse(text, HardModelRepository.ComputeSha256(file));
+        }
+
+        [Test]
+        public void Identity_RequiresRecordAndChecksIdIndependentlyOfHash()
+        {
+            var f = CreateModelFixture();
+            Assert.Throws<InvalidDataException>(() => f.Repository.RequireCurrentManifest());
+            var record = CommitFixture(f);
+            byte[] bytes = File.ReadAllBytes(f.CandidatePath);
+            Assert.Throws<InvalidDataException>(() => HardModelRelease.CreateAgent(null, bytes));
+            Assert.Throws<InvalidDataException>(() => HardModelManifest.Parse("", record.Digest));
+            Assert.Throws<InvalidDataException>(() => HardModelManifest.Parse(record.Text + "x", record.Digest));
+            Assert.Throws<InvalidDataException>(() => Reparse(record.Text.Replace("wins=22", "wins=21")));
+            Assert.Throws<InvalidDataException>(() => Reparse(record.Text.Replace("hard-c-v1", "hard-c-v0")));
+            var wrongId = Reparse(record.Text.Replace(f.CandidateId, "other-id"));
+            Assert.Throws<InvalidDataException>(() => HardModelRelease.CreateAgent(wrongId, bytes));
+            Assert.Throws<InvalidDataException>(() => HardModelRelease.RequireCurrent(wrongId, record));
+        }
+
+        [TestCase("candidate")]
+        [TestCase("incumbent")]
+        [TestCase("unbound")]
+        public void Identity_EvaluationCannotAuthorizeOtherBytes(string fault)
+        {
+            var f = CreateModelFixture();
+            var result = fault == "unbound" ? BuildEvaluation(22) : Evaluated(f);
+            var paths = f.Repository.Paths;
+            if (fault == "candidate") File.AppendAllText(f.CandidatePath, " ");
+            if (fault == "incumbent")
+            {
+                File.AppendAllText(paths.CurrentModelPath, " ");
+                File.AppendAllText(Path.Combine(paths.AdoptedDirectory, f.IncumbentId + ".json"), " ");
+            }
+            string before = HardModelRepository.ComputeSha256(paths.CurrentModelPath);
+            Assert.Throws<InvalidDataException>(() => f.Repository.TryAdopt(result, f.CandidatePath,
+                f.CandidateId, f.IncumbentId));
+            Assert.That(HardModelRepository.ComputeSha256(paths.CurrentModelPath), Is.EqualTo(before));
+        }
+
+        [TestCase("missing-manifest")]
+        [TestCase("missing-marker")]
+        [TestCase("corrupt")]
+        [TestCase("mismatch")]
+        public void Identity_RejectsIncompleteCommit(string fault)
+        {
+            var f = CreateModelFixture();
+            CommitFixture(f);
+            var paths = f.Repository.Paths;
+            string file = Path.Combine(paths.AdoptedDirectory, f.CandidateId + ".json.manifest");
+            if (fault == "missing-manifest") File.Delete(file);
+            if (fault == "missing-marker") File.Delete(Path.Combine(paths.CurrentDirectory, "adoption.sha256"));
+            if (fault == "corrupt") File.AppendAllText(file, "x");
+            if (fault == "mismatch") File.AppendAllText(paths.CurrentModelPath, " ");
+            Assert.Throws<InvalidDataException>(() => f.Repository.RequireCurrentManifest());
+        }
+
+        [Test]
+        public void Identity_SecondCommitProtectsHistoryAndNeverPublishesPartialUpdate()
+        {
+            var f = CreateModelFixture();
+            var old = CommitFixture(f);
+            string json = File.ReadAllText(f.CandidatePath);
+            File.WriteAllText(f.CandidatePath, json.Replace(f.CandidateId, "next-id"));
+            var result = Evaluated(f);
+            Assert.Throws<InvalidDataException>(() => f.Repository.TryAdopt(result, f.CandidatePath,
+                "next-id", f.CandidateId, stage =>
+                {
+                    if (stage != HardModelUpdateStage.CurrentVerified) return;
+                    Assert.Throws<InvalidDataException>(() => f.Repository.RequireCurrentManifest());
+                    File.AppendAllText(f.CandidatePath, " ");
+                }));
+            Assert.That(f.Repository.RequireCurrentManifest().Text, Is.EqualTo(old.Text));
+            f.Repository.TryAdopt(Evaluated(f), f.CandidatePath, "next-id", f.CandidateId);
+            var current = f.Repository.RequireCurrentManifest();
+            Assert.That(current.ModelId, Is.EqualTo("next-id"));
+            Assert.Throws<InvalidDataException>(() => HardModelRelease.RequireCurrent(old, current));
+            string archive = Path.Combine(f.Repository.Paths.AdoptedDirectory, f.CandidateId + ".json");
+            Assert.That(File.ReadAllText(archive + ".manifest"), Is.EqualTo(old.Text));
+            Assert.That(HardModelRepository.ComputeSha256(archive), Is.EqualTo(old.Sha256));
         }
 
         private static ModelEvaluationResult BuildEvaluation(int candidateWins)
