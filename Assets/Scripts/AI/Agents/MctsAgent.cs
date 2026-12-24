@@ -9,7 +9,7 @@ namespace Goryujin.AI
     /// モンテカルロ木探索で手を選ぶCPUです。モデル未指定時は従来のロールアウトを使います。
     /// 距離評価を有効にすると、ルート候補の探索順と探索優先度へ距離・先着範囲を加えます。
     /// </summary>
-    public sealed class MctsAgent : IRyujinAgent, ISearchStatisticsProvider
+    public partial class MctsAgent : IRyujinAgent, ISearchStatisticsProvider
     {
         public const int DefaultIterationCount = 128;
         public const int DefaultRolloutDepth = 8;
@@ -31,6 +31,9 @@ namespace Goryujin.AI
         private readonly bool useArrivalInterference;
         private const double ArrivalExplorationWeight = 0.35d;
 
+        internal virtual bool UsesTrainingCandidates => false;
+        public double ExplorationConstant => explorationConstant;
+        public bool AllowVoluntaryPass => allowVoluntaryPass;
         public string Id { get; }
         public int IterationCount => iterationCount;
         public int RolloutDepth => rolloutDepth;
@@ -130,20 +133,7 @@ namespace Goryujin.AI
 
             bool rootPlayer = state.CurrentPlayer;
             var stopwatch = Stopwatch.StartNew();
-            IReadOnlyList<GameMove> tacticalMoves = GetTacticalRootMoves(
-                state,
-                legalMoves,
-                rules);
-            List<CandidateMove> rootCandidates = PreferContinuableRootMoves(
-                    state,
-                    GetCandidates(state, tacticalMoves, rules.ShapeCatalog, candidateLimit, rules),
-                    rules);
-            rootCandidates = PreferAnswerableGoalThreats(state, tacticalMoves, rootCandidates, rules);
-            rootCandidates = PreserveSafeTouchdownChoices(state, tacticalMoves, rootCandidates, rules);
-            EvaluateRootContinuationPaths(state, rootCandidates, rules);
-            LastArrivalEvaluationCount = 0;
-            if (useArrivalEvaluation && rootCandidates.Count > 1)
-                rootCandidates = EvaluateRootArrivals(state, rootCandidates, rules);
+            List<CandidateMove> rootCandidates = GetRootCandidates(state, legalMoves, rules);
             var root = new SearchNode(state.Clone(), null, null, 1d, rootCandidates);
 
             int completedIterations = 0;
@@ -151,14 +141,21 @@ namespace Goryujin.AI
             {
                 SearchNode node = root;
 
-                while (!node.State.IsFinished && node.UnexpandedMoves.Count == 0 && node.Children.Count > 0)
+                while (!node.State.IsFinished)
                 {
+                    // 新しい子はまず局面価値だけを評価する。次の手を調べるのは再訪したとき。
+                    if (node.UnexpandedMoves == null)
+                    {
+                        node.UnexpandedMoves = GetCandidates(
+                            node.State, rules.GetLegalMoves(node.State), rules.ShapeCatalog, candidateLimit);
+                    }
+                    if (node.UnexpandedMoves.Count > 0)
+                    {
+                        node = Expand(node, rules);
+                        break;
+                    }
+                    if (node.Children.Count == 0) break;
                     node = SelectChild(node, rootPlayer, random);
-                }
-
-                if (!node.State.IsFinished && node.UnexpandedMoves.Count > 0)
-                {
-                    node = Expand(node, rules);
                 }
 
                 double value = RunRollout(node.State, rules, random, rootPlayer);
@@ -184,6 +181,37 @@ namespace Goryujin.AI
             TotalCompletedIterations += completedIterations;
             TotalElapsedMilliseconds += stopwatch.ElapsedMilliseconds;
             return best.Move;
+        }
+
+        private List<CandidateMove> GetRootCandidates(
+            GameState state, IReadOnlyList<GameMove> legalMoves, GameRules rules)
+        {
+            IReadOnlyList<GameMove> tacticalMoves = GetTacticalRootMoves(state, legalMoves, rules);
+            bool expandPool = UsesTrainingCandidates && GetHorizontalBounds(state, state.CurrentPlayer).HasCells;
+            int limit = expandPool
+                ? Math.Min(tacticalMoves.Count, Math.Max(candidateLimit, candidateLimit * RootCandidatePoolMultiplier))
+                : candidateLimit;
+            var candidates = GetCandidates(state, tacticalMoves, rules.ShapeCatalog, limit, rules);
+            if (expandPool)
+                candidates = EnsureNewDragonRootCandidates(state, tacticalMoves, candidates, rules);
+
+            candidates = PreferContinuableRootMoves(state, candidates, rules);
+            var beforeDefense = candidates;
+            candidates = PreferAnswerableGoalThreats(state, tacticalMoves, candidates, rules);
+            bool restricted = !ReferenceEquals(candidates, beforeDefense);
+            // 学習用は元の合法手からも途中TDを再検査する。即敗・詰めろは追加しない。
+            candidates = PreserveSafeTouchdownChoices(
+                state, UsesTrainingCandidates ? legalMoves : tacticalMoves, candidates, rules);
+            if (expandPool)
+                candidates = AddTrainingDefensesAndAdvances(state, tacticalMoves, candidates, rules, restricted);
+
+            EvaluateRootContinuationPaths(state, candidates, rules);
+            LastArrivalEvaluationCount = 0;
+            if (UsesTrainingCandidates)
+                return FinalizeTrainingCandidates(state, tacticalMoves, candidates, rules, isOpening: !expandPool);
+            return useArrivalEvaluation && candidates.Count > 1
+                ? EvaluateRootArrivals(state, candidates, rules)
+                : candidates;
         }
 
         private List<CandidateMove> EvaluateRootArrivals(GameState state, List<CandidateMove> candidates, GameRules rules)
@@ -226,16 +254,9 @@ namespace Goryujin.AI
                 throw new InvalidOperationException($"合法手の展開に失敗しました: {move} ({result.RejectionReason})");
             }
 
-            IReadOnlyList<GameMove> legalMoves = childState.IsFinished
-                ? Array.Empty<GameMove>()
-                : rules.GetLegalMoves(childState);
             var child = new SearchNode(
-                childState,
-                parent,
-                move,
-                candidate.Prior,
-                GetCandidates(childState, legalMoves, rules.ShapeCatalog, candidateLimit),
-                candidate.ArrivalValue);
+                childState, parent, move, candidate.Prior,
+                unexpandedMoves: null, arrivalValue: candidate.ArrivalValue);
             parent.Children.Add(child);
             return child;
         }
@@ -762,7 +783,7 @@ namespace Goryujin.AI
             return false;
         }
 
-        private static IReadOnlyList<GameMove> GetTacticalRootMoves(
+        private IReadOnlyList<GameMove> GetTacticalRootMoves(
             GameState state,
             IReadOnlyList<GameMove> legalMoves,
             GameRules rules)
@@ -838,6 +859,10 @@ namespace Goryujin.AI
                 // 残します。後段の任意パス除外も、配置候補がなければ適用されません。
                 tacticalMoves = blockingMoves;
             }
+
+            // 即敗を防ぐ唯一の手がPASSなら、二股対策で危険な配置を戻さない。
+            if (tacticalMoves.Count == 1 && tacticalMoves[0].IsPass)
+                return tacticalMoves;
 
             if (GetOccupiedForwardDepth(state, opponent) < ForkThreatMinimumForwardDepth)
             {
@@ -1060,7 +1085,7 @@ namespace Goryujin.AI
             return false;
         }
 
-        private static List<GameMove> FindOpponentForkCreatingMoves(
+        private List<GameMove> FindOpponentForkCreatingMoves(
             GameState state,
             bool opponent,
             GameRules rules)
@@ -1071,7 +1096,7 @@ namespace Goryujin.AI
             {
                 if (move.IsPass
                     || move.PieceType == PieceType.td
-                    || !MoveCouldCreateTouchdownThreat(move, opponent, rules.ShapeCatalog))
+                || (!UsesTrainingCandidates && !MoveCouldCreateTouchdownThreat(move, opponent, rules.ShapeCatalog)))
                 {
                     continue;
                 }
@@ -1293,7 +1318,7 @@ namespace Goryujin.AI
             return false;
         }
 
-        private static ScoredMove ScoreMove(
+        private ScoredMove ScoreMove(
             GameState state,
             GameMove move,
             PieceShapeCatalog catalog,
@@ -1348,6 +1373,12 @@ namespace Goryujin.AI
                         + Math.Abs((y * 2) - magnet.Position.Y2);
                     minimumOpponentMagnetDistance = Math.Min(minimumOpponentMagnetDistance, distance);
                 }
+            }
+
+            if (UsesTrainingCandidates)
+            {
+                int connection = GetConnectedMagnetForwardDepth(move, orientation, magnets, state.CurrentPlayer);
+                forwardDepth = connection == int.MinValue ? forwardDepth * 2 : connection;
             }
 
             int moveWidth = moveMaximumX - moveMinimumX + 1;
@@ -1676,7 +1707,7 @@ namespace Goryujin.AI
             public GameMove Move { get; }
             public double Prior { get; }
             public double ArrivalValue { get; }
-            public List<CandidateMove> UnexpandedMoves { get; }
+            public List<CandidateMove> UnexpandedMoves { get; set; }
             public List<SearchNode> Children { get; } = new List<SearchNode>();
             public int Visits { get; set; }
             public double ValueSum { get; set; }

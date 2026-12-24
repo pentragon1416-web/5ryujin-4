@@ -55,6 +55,90 @@ namespace Goryujin.AI.Tests
             Assert.That(result.TerminationReason, Is.EqualTo(GameTerminationReason.Touchdown));
         }
 
+        [TestCase("unsafe-td")]
+        [TestCase("pass-only")]
+        [TestCase("winning-td")]
+        [TestCase("avoid-losing-pass")]
+        [TestCase("winning-pass")]
+        [TestCase("opening-four-plies")]
+        public void HardAdoption_MatchesRuntimeMoveVisitsValuesAndRandomState(string position)
+        {
+            var rules = new GameRules();
+            var state = new GameState();
+            var unsafeTd = Place(PieceType.td, 1, 23, 3);
+            switch (position)
+            {
+                case "unsafe-td":
+                    state = Replay(false, rules);
+                    break;
+                case "pass-only":
+                    state = Replay(true, rules);
+                    break;
+                case "winning-td":
+                    state = Replay(false, rules);
+                    Assert.That(rules.TryApplyMove(state, unsafeTd, out _), Is.True);
+                    break;
+                case "avoid-losing-pass":
+                case "winning-pass":
+                    int passes = position == "winning-pass" ? 3 : 2;
+                    for (int i = 0; i < passes; i++)
+                        Assert.That(rules.TryApplyMove(state, GameMove.Pass(), out _), Is.True);
+                    break;
+                case "opening-four-plies":
+                    foreach (var move in EvaluationOpeningGenerator.Generate(1).Cases[0].Opening.Moves)
+                        Assert.That(rules.TryApplyMove(state, move, out _), Is.True);
+                    break;
+                default:
+                    throw new ArgumentException(position);
+            }
+
+            var model = PolicyValueModel.Load("Assets/Resources/AI/policy_value_model.json");
+            var runtime = HardSearchAgentFactory.Create(model);
+            var adoption = HardSearchAgentFactory.CreateForAdoption(model, ModelEvaluationRunner.IncumbentAgentId);
+            var a = new DeterministicRandom(42);
+            var b = new DeterministicRandom(42);
+            var legal = rules.GetLegalMoves(state);
+            var selected = runtime.SelectMove(state.Clone(), legal, rules, a);
+            Assert.That(adoption.SelectMove(state.Clone(), legal, rules, b), Is.EqualTo(selected));
+            Assert.That(b.Next(int.MaxValue), Is.EqualTo(a.Next(int.MaxValue)));
+            var expected = runtime.LastSearchStatistics.Moves;
+            var actual = adoption.LastSearchStatistics.Moves;
+            Assert.That(actual.Count, Is.EqualTo(legal.Count));
+            Assert.That(actual.Sum(x => x.Visits), Is.EqualTo(256));
+            Assert.That(actual.Count(x => x.Visits > 0), Is.InRange(1, 24));
+            Assert.That(actual.Select(x => x.Move), Is.EqualTo(expected.Select(x => x.Move)));
+            Assert.That(actual.Select(x => x.Visits), Is.EqualTo(expected.Select(x => x.Visits)));
+            Assert.That(actual.Select(x => x.MeanValue), Is.EqualTo(expected.Select(x => x.MeanValue)));
+            Assert.That(adoption.LastArrivalEvaluationCount, Is.EqualTo(runtime.LastArrivalEvaluationCount));
+
+            if (position == "pass-only" || position == "winning-pass")
+                Assert.That(selected.IsPass, Is.True);
+            if (position == "avoid-losing-pass")
+                Assert.That(actual.Single(x => x.Move.IsPass).Visits, Is.Zero);
+            if (position == "unsafe-td")
+                Assert.That(actual.Single(x => x.Move.Equals(unsafeTd)).Visits, Is.Zero);
+            Assert.That(AllowsImmediateOpponentWin(state, selected, rules), Is.False);
+            bool player = state.CurrentPlayer;
+            Assert.That(rules.TryApplyMove(state, selected, out GameResult result), Is.True);
+            if (position == "winning-td" || position == "winning-pass")
+                Assert.That(result.Winner, Is.EqualTo(player));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TrainingCandidates_DoNotRestoreLosingTouchdown(bool passOnly)
+        {
+            var rules = new GameRules();
+            var state = Replay(passOnly, rules);
+            var unsafeTd = passOnly ? Place(PieceType.td, 0, 17, 27) : Place(PieceType.td, 1, 23, 3);
+            var agent = new TrainingMctsAgent(16, 0, 8, evaluator: new BiasedEvaluator(unsafeTd),
+                allowVoluntaryPass: false, rootVisitSamplingMoveCount: 20, useArrivalEvaluation: true);
+            var move = agent.SelectMove(state, rules.GetLegalMoves(state), rules, new DeterministicRandom(42));
+            Assert.That(agent.LastSearchStatistics.Moves.Single(x => x.Move.Equals(unsafeTd)).Visits, Is.Zero);
+            Assert.That(move.IsPass, Is.EqualTo(passOnly));
+            Assert.That(AllowsImmediateOpponentWin(state, move, rules), Is.False);
+        }
+
         private static bool AllowsImmediateOpponentWin(GameState state, GameMove move, GameRules rules)
         {
             bool opponent = !state.CurrentPlayer;

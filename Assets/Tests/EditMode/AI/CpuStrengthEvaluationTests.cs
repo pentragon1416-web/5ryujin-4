@@ -128,6 +128,58 @@ namespace Goryujin.AI.Tests
             }
         }
 
+        [Test]
+        public void HardAdoption_UsesRuntimeSearchForBothSeatsFromTheFirstMove()
+        {
+            var model = PolicyValueModel.Load(ModelPath);
+            var settings = ModelEvaluationSettings.ForHardAdoption(2, 4226900, 1, 0.55d);
+            var runner = new ModelEvaluationRunner(new SelfPlayRunner(moveLimit: 1));
+            var result = runner.Evaluate(model, model, settings);
+            Assert.That(result.Series.GameCount, Is.EqualTo(2));
+            Assert.That(result.IsAccepted, Is.False, "1手で打ち切った結果は採用できません。");
+
+            for (int i = 0; i < 2; i++)
+            {
+                var match = result.Series.Matches[i];
+                Assert.That(match.Player1AgentId, Is.EqualTo(i == 0
+                    ? ModelEvaluationRunner.CandidateAgentId : ModelEvaluationRunner.IncumbentAgentId));
+                Assert.That(match.Player2AgentId, Is.EqualTo(i == 0
+                    ? ModelEvaluationRunner.IncumbentAgentId : ModelEvaluationRunner.CandidateAgentId));
+
+                var runtime = HardSearchAgentFactory.Create(model);
+                var state = new GameState();
+                var rules = new GameRules();
+                var legal = rules.GetLegalMoves(state);
+                var move = runtime.SelectMove(state, legal, rules, new DeterministicRandom(settings.FirstSeed + i));
+                var played = match.Moves.Single();
+                var expected = runtime.LastSearchStatistics.Moves;
+                Assert.That(played.Move, Is.EqualTo(move));
+                Assert.That(played.Search.TotalVisits, Is.EqualTo(256));
+                Assert.That(played.Search.Policy.Count(x => x.Visits > 0), Is.EqualTo(24));
+                Assert.That(played.Search.Policy.Select(x => x.Move), Is.EqualTo(expected.Select(x => x.Move)));
+                Assert.That(played.Search.Policy.Select(x => x.Visits), Is.EqualTo(expected.Select(x => x.Visits)));
+                Assert.That(played.Search.Policy.Select(x => x.MeanValue), Is.EqualTo(expected.Select(x => x.MeanValue)));
+            }
+        }
+
+        [Test]
+        public void HardAdoption_RequiresBothModelsAndDoesNotEnableOpeningSampling()
+        {
+            var model = PolicyValueModel.Load(ModelPath);
+            var settings = ModelEvaluationSettings.ForHardAdoption(40, 42, 1, 0.55d);
+            var runner = new ModelEvaluationRunner(new SelfPlayRunner(moveLimit: 1));
+            Assert.Throws<ArgumentNullException>(() => runner.Evaluate(null, model, settings));
+            Assert.Throws<ArgumentNullException>(() => runner.Evaluate(model, null, settings));
+            var agent = HardSearchAgentFactory.CreateForAdoption(model, ModelEvaluationRunner.CandidateAgentId);
+            Assert.That(agent.IterationCount, Is.EqualTo(settings.IterationCount));
+            Assert.That(agent.CandidateLimit, Is.EqualTo(settings.CandidateLimit));
+            Assert.That(agent.RolloutDepth, Is.EqualTo(settings.RolloutDepth));
+            Assert.That(agent.AllowVoluntaryPass, Is.True);
+            Assert.That(agent.RootVisitSamplingMoveCount, Is.Zero);
+            Assert.That(agent.UseArrivalEvaluation && agent.UseArrivalInterference, Is.True);
+            Assert.That(agent.Evaluator, Is.SameAs(model));
+        }
+
         private static PairedEvaluationSummary BuildSummary(int sweeps, int splits, bool incomplete = false)
         {
             var ids = Enumerable.Range(0, 100).Select(i => "pair-" + i).ToArray();

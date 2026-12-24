@@ -1,21 +1,42 @@
+using System;
+
 namespace Goryujin.AI
 {
-    /// <summary>ゲームと強さ測定で共通のHARD設定。モデルなしの場合は従来の探索を使う。</summary>
+    /// <summary>本番対戦、採用評価、強さ測定のHARD設定を一元管理します。</summary>
     public static class HardSearchAgentFactory
     {
         public const string ModelResourcePath = "AI/policy_value_model";
+        internal const int Iterations = 256;
+        internal const int CandidateLimit = 24;
+        internal const int ModelRolloutDepth = 0;
+        internal const bool AllowVoluntaryPass = true;
 
         public static MctsAgent Create(IPolicyValueEvaluator evaluator)
         {
+            return Create(evaluator, evaluator == null
+                ? "cpu-hard-mcts-v1-arrival-v3"
+                : "cpu-hard-model-v1-arrival-v3");
+        }
+
+        // 採用評価は両モデルが必須。勝敗集計用のIDだけを本番から差し替えます。
+        public static MctsAgent CreateForAdoption(IPolicyValueEvaluator evaluator, string id)
+        {
+            if (evaluator == null) throw new ArgumentNullException(nameof(evaluator));
+            return Create(evaluator, id);
+        }
+
+        private static MctsAgent Create(IPolicyValueEvaluator evaluator, string id)
+        {
             return new MctsAgent(
-                iterationCount: 256,
-                rolloutDepth: evaluator == null ? 10 : 0,
-                candidateLimit: 24,
-                id: evaluator == null
-                    ? "cpu-hard-mcts-v1-arrival-v3"
-                    : "cpu-hard-model-v1-arrival-v3",
+                iterationCount: Iterations,
+                rolloutDepth: evaluator == null ? 10 : ModelRolloutDepth,
+                candidateLimit: CandidateLimit,
+                id: id,
                 evaluator: evaluator,
-                useArrivalEvaluation: true);
+                allowVoluntaryPass: AllowVoluntaryPass,
+                rootVisitSamplingMoveCount: 0,
+                useArrivalEvaluation: true,
+                useArrivalInterference: true);
         }
     }
 }

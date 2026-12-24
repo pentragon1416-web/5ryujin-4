@@ -17,8 +17,6 @@ public sealed class HumanLearningWindow : EditorWindow
 {
     private const double MinimumWinRate = 0.55d;
     private const int EvaluationGameCount = 40;
-    private const int EvaluationIterations = 256;
-    private const int EvaluationCandidateLimit = 24;
 
     private string pythonExecutable = FindDefaultPythonExecutable();
     private string humanTrainingDirectory = "TrainingArtifacts/Hard/Human";
@@ -233,15 +231,8 @@ public sealed class HumanLearningWindow : EditorWindow
                 $"候補と現行HARDを評価しています（{EvaluationGameCount}局）...",
                 0.85f);
             int workerCount = Math.Max(1, Math.Min(4, Environment.ProcessorCount - 1));
-            var evaluationSettings = new ModelEvaluationSettings(
-                EvaluationGameCount,
-                randomSeed,
-                EvaluationIterations,
-                0,
-                EvaluationCandidateLimit,
-                workerCount,
-                MinimumWinRate,
-                allowVoluntaryPass: true);
+            var evaluationSettings = ModelEvaluationSettings.ForHardAdoption(
+                EvaluationGameCount, randomSeed, workerCount, MinimumWinRate);
             ModelEvaluationResult evaluation = new ModelEvaluationRunner().Evaluate(
                 candidate,
                 incumbent,
@@ -281,8 +272,8 @@ public sealed class HumanLearningWindow : EditorWindow
                 seed = randomSeed,
                 epochs = epochs,
                 learningRate = learningRate,
-                mctsIterations = EvaluationIterations,
-                candidateLimit = EvaluationCandidateLimit,
+                mctsIterations = evaluationSettings.IterationCount,
+                candidateLimit = evaluationSettings.CandidateLimit,
                 workerCount = workerCount,
                 trainingWorkerCount = trainingWorkerCount,
             };

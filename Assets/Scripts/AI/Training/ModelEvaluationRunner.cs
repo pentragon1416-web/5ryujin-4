@@ -25,6 +25,8 @@ namespace Goryujin.AI
         {
             if (candidate == null) throw new ArgumentNullException(nameof(candidate));
             if (settings == null) throw new ArgumentNullException(nameof(settings));
+            if (settings.IsHardAdoption && incumbent == null)
+                throw new ArgumentNullException(nameof(incumbent));
 
             SelfPlaySeriesResult series = selfPlayRunner.RunSeriesParallel(
                 () => CreateAgent(candidate, settings, CandidateAgentId),
@@ -36,11 +38,15 @@ namespace Goryujin.AI
             return ModelEvaluationResult.FromSeries(series, settings.MinimumWinRate);
         }
 
-        private static TrainingMctsAgent CreateAgent(
+        private static MctsAgent CreateAgent(
             IPolicyValueEvaluator evaluator,
             ModelEvaluationSettings settings,
             string id)
         {
+            if (settings.IsHardAdoption)
+                return HardSearchAgentFactory.CreateForAdoption(evaluator, id);
+
+            // 従来の反復学習用比較は序盤8手の抽選と既存の候補選別を維持します。
             return new TrainingMctsAgent(
                 settings.IterationCount,
                 settings.RolloutDepth,
@@ -64,6 +70,22 @@ namespace Goryujin.AI
         public int WorkerCount { get; }
         public double MinimumWinRate { get; }
         public bool AllowVoluntaryPass { get; }
+        public bool IsHardAdoption { get; private set; }
+
+        public static ModelEvaluationSettings ForHardAdoption(
+            int gameCount, int firstSeed, int workerCount, double minimumWinRate)
+        {
+            return new ModelEvaluationSettings(
+                gameCount, firstSeed,
+                HardSearchAgentFactory.Iterations,
+                HardSearchAgentFactory.ModelRolloutDepth,
+                HardSearchAgentFactory.CandidateLimit,
+                workerCount, minimumWinRate,
+                HardSearchAgentFactory.AllowVoluntaryPass)
+            {
+                IsHardAdoption = true,
+            };
+        }
 
         public ModelEvaluationSettings(
             int gameCount,
